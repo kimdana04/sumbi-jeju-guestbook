@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>숨비 — 턱까지 차오른 숨을, 여기서 길게 내쉬어요</title>
+<meta name="description" content="제주, 마음을 내려놓는 익명 방명록. 오늘의 표정을 고르고 떠오르는 대로 적어보세요." />
+
+<!-- ── 파비콘 ── -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#2f6d8c" />
+
+<!-- ── 공유 미리보기 (Open Graph / 카카오톡·페이스북) ──
+     ⚠ 카카오톡·페이스북은 og:image 에 "전체 주소"가 필요합니다.
+        배포 후 아래 두 곳의 https://숨비-주소.example 을 실제 주소로 바꿔주세요. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="숨비" />
+<meta property="og:title" content="숨비 — 턱까지 차오른 숨을, 여기서 길게 내쉬어요" />
+<meta property="og:description" content="제주, 마음을 내려놓는 익명 방명록. 오늘의 표정을 고르고 떠오르는 대로 적어보세요." />
+<meta property="og:image" content="https://숨비-주소.example/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ko_KR" />
+
+<!-- ── 트위터 카드 ── -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="숨비 — 턱까지 차오른 숨을, 여기서 길게 내쉬어요" />
+<meta name="twitter:description" content="제주, 마음을 내려놓는 익명 방명록. 오늘의 표정을 고르고 떠오르는 대로 적어보세요." />
+<meta name="twitter:image" content="https://숨비-주소.example/og-image.png" />
+
+<link rel="stylesheet" as="style" crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<!-- 고운바탕 — 제목·글감·본문에 쓰는 따뜻한 명조. 못 받아와도 시스템 명조로 대신 보입니다. -->
+<link rel="stylesheet" crossorigin
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bada:    #2f6d8c;   /* 바다 — 주조색 */
+    --bada-2:  #265a74;
+    --bada-5:  #e9f1f5;   /* 바다 아주 옅게 */
+    --gyul:    #cf7838;   /* 감귤 — 강조색 */
+    --dol:     #a49b8d;
+
+    /* ── 물 밖 공기 계열 — 숨을 내쉬는 옅은 바다-안개로 한 톤으로 묶어줍니다 ── */
+    --bg:      #e9f0f0;   /* 배경 (물 밖으로 올라온 옅은 바다 안개) */
+    --card:    #fcfdfd;   /* 카드 표면 — 배경보다 살짝만 밝게 */
+    --paper:   #f0f6f6;   /* 입력칸 — 살짝 눌린 느낌 */
+    --line:    #dbe7e8;   /* 얇은 쿨톤 테두리 */
+    --line-2:  #e6eeef;   /* 더 은은한 구분선 */
+
+    --text:    #29373d;   /* 깊은 바다빛 먹색 */
+    --mute:    #78888e;   /* 쿨 회청색 */
+
+    /* 글의 목소리 — 제목·글감·일기 본문은 명조로, 버튼·안내는 산세리프로 */
+    --serif: "Gowun Batang", "Nanum Myeongjo", "AppleMyungjo", Batang, serif;
+    --sans:  "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+             "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    /* 오늘의 표정을 고르면 그 감정의 색이 배경에 아주 옅게 스며듭니다.
+       --mood-tint 는 표정을 고를 때 스크립트가 바꿔줍니다. */
+    background: color-mix(in srgb, var(--mood-tint, var(--bg)) 9%, var(--bg));
+    transition: background .9s ease;
+    font-family: var(--sans);
+    color: var(--text);
+    padding: 26px 16px 72px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 배경 위에 아주 옅은 빛과 물그림자를 한 겹 깔아 공간에 깊이를 만듭니다.
+     색은 아니고 밝기만 얹는 것이라, 표정 색이 스며드는 것을 방해하지 않습니다. */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(1100px 520px at 82% -12%, rgba(255,255,255,.62), transparent 62%),
+      radial-gradient(920px 460px at -18% 106%, rgba(47,109,140,.10), transparent 60%),
+      radial-gradient(680px 360px at 108% 104%, rgba(207,120,56,.06), transparent 58%);
+    pointer-events: none;
+  }
+
+  .wrap { width: 100%; max-width: 560px; margin: 0 auto; }
+
+  /* ───── 아이콘 (Heroicons) ───── */
+  .ic { width: 20px; height: 20px; flex: none; display: block; }
+  .ic-sm { width: 16px; height: 16px; }
+  .ic-lg { width: 28px; height: 28px; }
+
+  /* ───── 브랜드 ───── */
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand .mark {
+    width: 40px; height: 40px; flex: none; border-radius: 13px;
+    box-shadow: 0 4px 12px rgba(47,109,140,.22);
+  }
+  .brand .name {
+    font-family: var(--serif);
+    font-size: 23px; font-weight: 700; letter-spacing: .02em; line-height: 1.2;
+  }
+  .brand .name .dot { color: var(--gyul); }
+
+  .brand-lg { flex-direction: column; gap: 16px; text-align: center; }
+  .brand-lg .mark { width: 64px; height: 64px; border-radius: 20px; }
+  .brand-lg .name { font-size: 40px; letter-spacing: .06em; }
+  .brand-lg .tag {
+    margin: 10px 0 0; font-family: var(--serif);
+    font-size: 15px; color: var(--mute); letter-spacing: .01em; line-height: 1.7;
+  }
+  .brand-lg .rule {
+    width: 30px; height: 3px; border-radius: 2px; background: var(--gyul);
+    margin: 10px auto 0; opacity: .85;
+  }
+
+  /* ───── 공통 ───── */
+  .screen { display: none; }
+  .screen.on { display: block; animation: fade .3s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 1px 2px rgba(40,58,66,.03), 0 8px 24px rgba(40,58,66,.05);
+  }
+
+  h1 { margin: 0; font-size: 24px; letter-spacing: -.03em; }
+  .sub { margin: 0 0 22px; font-size: 14px; color: var(--mute); }
+
+  label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+  .hint { font-weight: 400; color: var(--mute); font-size: 12.5px; }
+
+  input, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--paper);
+    color: var(--text);
+    transition: border-color .18s, background .18s, box-shadow .18s;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--bada);
+    background: var(--card);
+    box-shadow: 0 0 0 4px rgba(47,109,140,.10);
+  }
+  .field { margin-bottom: 18px; }
+
+  button {
+    border: 0; border-radius: 12px; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 700;
+    padding: 13px 16px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform .12s ease, background .15s, color .15s,
+                border-color .15s, box-shadow .18s;
+  }
+  button:active { transform: scale(.98); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+
+  .btn-main {
+    width: 100%; color: #fff;
+    background: var(--bada);
+    box-shadow: 0 5px 14px rgba(47,109,140,.22);
+  }
+  .btn-main:hover:not(:disabled) {
+    background: var(--bada-2);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(47,109,140,.28);
+  }
+
+  .btn-sub {
+    background: var(--card); color: var(--bada);
+    border: 1px solid #d3dfe4; padding: 10px 14px; font-size: 14px;
+  }
+  .btn-sub:hover:not(:disabled) { background: var(--bada-5); }
+
+  .btn-text {
+    background: none; color: var(--mute); font-size: 13.5px;
+    font-weight: 600; padding: 8px 6px;
+  }
+  .btn-text:hover { color: var(--bada); }
+
+  .msg {
+    margin-top: 14px; font-size: 14px; min-height: 21px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .msg.ok  { color: #1c7a4a; }
+  .msg.err { color: #c0392b; }
+
+  /* ───── 상단바 ───── */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px; gap: 10px;
+  }
+  .tabs { display: flex; gap: 2px; }
+
+  /* ───── 키워드 카드 ───── */
+  /* 글감 + 글쓰기를 하나의 세트로 묶는 카드 */
+  .write-set {
+    border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(40,58,66,.03), 0 8px 24px rgba(40,58,66,.05);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .write-set .jeju { border-radius: 0; margin-bottom: 0; }
+  .write-set .write-card {
+    border-radius: 0;
+    border-top: none;
+    box-shadow: none;
+  }
+
+  .jeju {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 19px 22px 17px;
+    color: #fff;
+    margin-bottom: 14px;
+    /* 눈이 편하도록 그라데이션 없이 단색 배경만 씁니다.
+       배경색은 스크립트가 글감마다 바꾸며, 톤을 살짝 밝게 눌러 부드럽게 보입니다.
+       카드를 넘길 때는 색이 즉시 바뀝니다(서서히 섞이는 효과 없음). */
+  }
+  /* 글감마다 키워드에 맞는 제주 풍경 일러스트 — 테두리 없이 배경에 녹아드는 톤온톤 */
+  .jeju-art {
+    position: absolute; top: 10px; right: 12px;
+    width: 78px; height: 78px;
+    pointer-events: none;
+  }
+  .jeju-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .jeju .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px; padding: 3px 9px 3px 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: .05em;
+    margin-bottom: 10px;
+  }
+  .jeju .chip .ic-sm { width: 13px; height: 13px; }
+  .jeju .kw {
+    font-family: var(--serif);
+    font-size: 23px; font-weight: 700; letter-spacing: .015em;
+    line-height: 1.3; margin-bottom: 6px;
+    padding-right: 86px;            /* 오른쪽 위 일러스트와 겹치지 않게 */
+    word-break: keep-all;           /* 한글 단어가 중간에서 끊기지 않게 */
+    text-shadow: 0 1px 8px rgba(0,0,0,.1);
+  }
+  /* 설명은 한글 단어 단위로 줄바꿈하고, 끝에 1~2글자만 떨어지는 것을 막습니다 */
+  .jeju .q {
+    font-family: var(--serif);
+    font-size: 14.5px; line-height: 1.75; opacity: .94;
+    word-break: keep-all;
+    text-wrap: pretty;
+  }
+  .jeju-shuffle {
+    margin-top: 13px;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 20px; padding: 5px 11px;
+    font-size: 12px; font-weight: 700; letter-spacing: -.01em;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .jeju-shuffle:hover { background: rgba(255,255,255,.30); }
+
+  /* 글감을 직접 적는 칸 — 색 카드 위라서 반투명 흰빛으로 스며들게 합니다.
+     (일반 입력칸의 파란 포커스 링·흰 배경은 여기선 어울리지 않아 따로 눌러줍니다) */
+  .jeju-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+  .jeju-custom { margin-top: 13px; }
+  .jeju-custom input {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.34);
+    color: #fff; border-radius: 12px; padding: 12px 14px;
+    font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: .01em;
+  }
+  .jeju-custom input::placeholder { color: rgba(255,255,255,.62); font-weight: 400; }
+  .jeju-custom input:focus {
+    outline: none;
+    background: rgba(255,255,255,.24);
+    border-color: rgba(255,255,255,.68);
+    box-shadow: none;
+  }
+
+  /* ───── 오늘의 표정 (이모지 선택) ───── */
+  .fc { width: 40px; height: 40px; flex: none; display: block; }
+  .fc-sm { width: 19px; height: 19px; }
+
+  /* 라벨 없이 이모지만 — 열 가지 표정을 5개씩 2줄로 길게 늘어놓습니다 */
+  .faces {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px 10px;
+    justify-items: center;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4px 2px;
+  }
+  .faces button {
+    width: 60px; height: 60px;
+    background: transparent; border: 0; border-radius: 50%;
+    padding: 6px;
+    transition: transform .14s, background .14s, box-shadow .14s;
+  }
+  .faces button .fc {
+    width: 100%; height: 100%;
+    transition: transform .14s, filter .14s;
+    filter: saturate(.92);
+    opacity: .74;
+  }
+  .faces button:hover .fc { opacity: 1; transform: translateY(-2px); }
+  /* 고른 표정: 그 감정 색을 옅게 깐 원형 + 얇은 색 링 + 살짝 확대 */
+  .faces button.sel {
+    background: var(--sel-bg, var(--bada-5));
+    box-shadow: 0 0 0 1.5px var(--sel-ring, var(--bada)) inset;
+  }
+  .faces button.sel .fc { opacity: 1; filter: none; transform: scale(1.05); }
+
+  /* ───── 글쓰기 ───── */
+  /* 일기를 적는 칸은 명조로 — 손글씨 편지를 쓰는 기분이 나도록 */
+  #text {
+    min-height: 210px; resize: vertical;
+    font-family: var(--serif); font-size: 15.5px; line-height: 1.95;
+  }
+  .count { text-align: right; font-size: 12.5px; color: var(--dol); margin-top: 6px; }
+
+  /* ───── 목록 ───── */
+  .filter { display: flex; gap: 7px; margin-bottom: 14px; }
+  .filter button {
+    padding: 7px 14px; font-size: 13.5px; border-radius: 20px;
+    background: var(--card); border: 1px solid var(--line); color: var(--mute);
+  }
+  .filter button.sel { background: var(--text); border-color: var(--text); color: var(--card); }
+
+  .entry {
+    position: relative;
+    border-radius: 16px; padding: 15px 18px 13px; margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(40,58,66,.03);
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    /* 감정 색이 글상자 배경에 배어들어, 어떤 마음으로 쓴 글인지 한눈에 느껴집니다.
+       테두리에는 색을 넣지 않고, 표정마다 또렷이 다른 배경색만으로 구분합니다.
+       --emo-bg 는 목록을 그릴 때 스크립트가 그 표정의 배경색으로 채웁니다. */
+    background: var(--emo-bg, var(--card));
+    border: 1px solid transparent;
+  }
+  .entry:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(40,58,66,.08);
+  }
+  /* 내가 쓴 글은 '내 글' 배지로 구분되므로, 따로 테두리(링)를 두르지 않습니다.
+     일반 글과 똑같은 그림자만 써서 내 글에만 테두리가 생기지 않게 합니다. */
+
+  /* 윗줄 — 글감(제목처럼)은 왼쪽, 날짜는 오른쪽 위 */
+  .entry .head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .entry .topic {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 15.5px; letter-spacing: -.01em; color: var(--text);
+    line-height: 1.45; word-break: keep-all;
+  }
+  .entry .date { flex: none; font-size: 12.5px; color: var(--mute); line-height: 1.7; }
+
+  /* 남의 마음을 읽는 글도 명조로 — 편지를 받아 읽는 기분이 나도록 */
+  .entry .body {
+    font-family: var(--serif);
+    font-size: 15px; line-height: 1.92; color: #35474d;
+    white-space: pre-wrap; word-break: break-word;
+  }
+
+  /* 아랫줄 — 글쓴이는 왼쪽 아래, 공감 하트는 오른쪽 */
+  .entry .foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 13px; padding-top: 11px;
+    border-top: 1px solid var(--line-2);
+  }
+  .entry .who {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 700; color: var(--text); font-size: 13.5px;
+  }
+  /* 이름 앞의 펜 기호로 '이 글을 쓴 사람'임을 알려줍니다. (색깔 점 대신) */
+  .entry .who .ic { color: var(--mute); }
+  .entry .badge {
+    background: rgba(47,109,140,.1); color: var(--bada-2); border-radius: 20px;
+    padding: 1px 8px; font-size: 11px; font-weight: 700;
+  }
+  .like {
+    background: none; border: 1px solid var(--line); border-radius: 20px;
+    padding: 6px 13px; font-size: 13px; font-weight: 700; color: var(--mute);
+  }
+  .like:hover:not(:disabled) { border-color: #e8b4ac; color: #c0392b; }
+  .like.on { background: #fdf0ee; border-color: #edc3bc; color: #c0392b; }
+  .like:disabled { opacity: 1; }
+
+  .empty {
+    text-align: center; color: var(--dol); padding: 46px 20px;
+    font-family: var(--serif); font-size: 14.5px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .empty .ic { width: 30px; height: 30px; color: #b8bcc4; }
+
+  .notice {
+    display: flex; align-items: flex-start; gap: 8px;
+    background: var(--bada-5); border: 1px solid #d6e6ee; color: #2b5a71;
+    border-radius: 12px; padding: 11px 13px; font-size: 13px;
+    margin-bottom: 16px; line-height: 1.6;
+  }
+  .notice .ic { color: var(--bada); margin-top: 1px; }
+  .notice.warn { background: #fff7ec; border-color: #f0dcbc; color: #85602f; }
+  .notice.warn .ic { color: #b8823c; }
+
+  .foot-help {
+    margin-top: 22px; text-align: center;
+    font-size: 12.5px; color: var(--dol); line-height: 1.8;
+  }
+
+  /* ───── 배경음악 — 제주 바다, 오늘의 마음 ─────
+     일기장에 들어오면 오른쪽 아래에 떠 있는 버튼. 시작 화면에선 숨깁니다. */
+  .bgm {
+    position: fixed; right: 16px; bottom: 16px; z-index: 40;
+    display: none; flex-direction: column; align-items: flex-end; gap: 10px;
+  }
+  body.in-diary .bgm { display: flex; }
+
+  .bgm-panel {
+    width: 214px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 13px 15px 14px;
+    box-shadow: 0 6px 22px rgba(40,58,66,.16);
+    opacity: 0; transform: translateY(6px) scale(.98);
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .bgm.open .bgm-panel { opacity: 1; transform: none; pointer-events: auto; }
+
+  .bgm-title { font-size: 13.5px; font-weight: 700; letter-spacing: -.02em; }
+  .bgm-sub { font-size: 11.5px; color: var(--mute); margin: 2px 0 11px; }
+
+  .bgm-vol { display: flex; align-items: center; gap: 8px; }
+  .bgm-vol .ic { color: var(--mute); }
+  .bgm-vol input[type="range"] {
+    flex: 1; width: auto; height: 4px; padding: 0;
+    border: 0; background: transparent; accent-color: var(--bada);
+    cursor: pointer;
+  }
+  .bgm-vol input[type="range"]:focus { outline: none; box-shadow: none; }
+
+  .bgm-controls { display: flex; align-items: center; gap: 10px; }
+
+  /* 음량 조절 패널을 여닫는 작은 버튼 (평소엔 숨겨진 볼륨 바를 눌러서 엽니다) */
+  .bgm-mini {
+    width: 40px; height: 40px; padding: 0; border-radius: 50%;
+    background: var(--card); color: var(--mute);
+    border: 1px solid var(--line);
+    box-shadow: 0 3px 10px rgba(40,58,66,.12);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s, color .15s, box-shadow .2s;
+  }
+  .bgm-mini:hover:not(:disabled) { color: var(--bada); }
+  .bgm.open .bgm-mini { background: var(--bada); color: #fff; border-color: var(--bada); }
+  .bgm-mini .ic-sm { width: 18px; height: 18px; }
+
+  .bgm-btn {
+    width: 52px; height: 52px; padding: 0; border-radius: 50%;
+    background: var(--bada); color: #fff;
+    box-shadow: 0 4px 14px rgba(47,109,140,.4);
+    transition: background .15s, box-shadow .2s, transform .06s;
+  }
+  .bgm-btn:hover:not(:disabled) { background: var(--bada-2); }
+  .bgm-btn.playing {
+    box-shadow: 0 4px 14px rgba(47,109,140,.4), 0 0 0 4px rgba(207,120,56,.28);
+  }
+  .bgm-btn .ic { width: 22px; height: 22px; }
+
+  /* 멈춤 → 재생 삼각형 / 재생 중 → 잔잔한 이퀄라이저 세 줄 */
+  .bgm-eq { display: none; align-items: flex-end; gap: 3px; height: 18px; }
+  .bgm-btn.playing .bgm-eq  { display: flex; }
+  .bgm-btn.playing .bgm-play { display: none; }
+  .bgm-eq i {
+    width: 3px; background: #fff; border-radius: 2px;
+    transform-origin: bottom;
+    animation: bgmEq 1.1s ease-in-out infinite;
+  }
+  .bgm-eq i:nth-child(1) { height: 8px;  animation-delay: 0s; }
+  .bgm-eq i:nth-child(2) { height: 16px; animation-delay: .22s; }
+  .bgm-eq i:nth-child(3) { height: 11px; animation-delay: .44s; }
+  @keyframes bgmEq { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .bgm-eq i { animation: none; } }
+
+  /* ───── 숨 고르기 — 글을 남긴 뒤, 숨비소리처럼 한 번 길게 내쉬는 시간 ─────
+     화면 전체가 어두워지고 빛 방울이 부풀었다 가라앉습니다.
+     화면 아무 데나 누르면 건너뛸 수 있고,
+     '움직임 줄이기'를 켜 둔 기기에서는 아예 나오지 않습니다. */
+  .breath {
+    position: fixed; inset: 0; z-index: 60;
+    display: none; align-items: center; justify-content: center;
+    flex-direction: column; gap: 30px;
+    background: rgba(26, 51, 63, .9);
+    backdrop-filter: blur(5px);
+    color: #eef6f8; text-align: center;
+    cursor: pointer;
+  }
+  .breath.on { display: flex; animation: fade .5s ease; }
+  .breath .orb {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,
+                rgba(255,255,255,.55), rgba(255,255,255,.10) 72%);
+    box-shadow: 0 0 0 16px rgba(255,255,255,.05), 0 0 48px rgba(178,220,236,.35);
+  }
+  .breath.on .orb { animation: breathe 7.5s ease-in-out forwards; }
+  @keyframes breathe {
+    0%   { transform: scale(.55); }
+    36%  { transform: scale(1.16); }  /* 천천히 들이쉬고 */
+    48%  { transform: scale(1.16); }  /* 잠깐 머금었다가 */
+    100% { transform: scale(.5); }    /* 후ー 길게 내쉬기 */
+  }
+  .breath .line {
+    font-family: var(--serif);
+    font-size: 18px; font-weight: 700; letter-spacing: .04em; min-height: 28px;
+  }
+  .breath .skip { font-size: 12.5px; color: rgba(238,246,248,.55); }
+  @media (prefers-reduced-motion: reduce) { .breath { display: none !important; } }
+
+  /* ───── 공감 하트가 눌릴 때 콩, 하고 한 번 튀는 재미 ───── */
+  .like.pop .ic { animation: heartPop .45s ease; }
+  @keyframes heartPop {
+    0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); }
+  }
+
+  /* ───── 마음 필터 — 같은 표정의 글만 골라 보기 ───── */
+  .mood-filter {
+    display: flex; gap: 6px; margin: -4px 0 14px;
+    overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none;              /* 가로 스크롤 바는 숨깁니다 */
+  }
+  .mood-filter::-webkit-scrollbar { display: none; }
+  .mood-filter button {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; font-size: 12.5px; font-weight: 600; border-radius: 20px;
+    background: var(--card); border: 1px solid var(--line); color: var(--mute);
+  }
+  .mood-filter button .fc-sm { width: 17px; height: 17px; }
+  .mood-filter button.sel {
+    font-weight: 700;
+    border-color: var(--mf, var(--text));
+    color: color-mix(in srgb, var(--mf, var(--text)) 72%, var(--text));
+    background: color-mix(in srgb, var(--mf, var(--text)) 10%, var(--card));
+  }
+  /* 마우스로 보는 PC에서는 손가락으로 밀 수 없으니, 끌어서 넘길 수 있는
+     가느다란 가로 스크롤 바를 보여줍니다. (모바일은 터치라 그대로 숨김) */
+  @media (hover: hover) and (pointer: fine) {
+    .mood-filter {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--bada) 32%, transparent) transparent;
+      padding-bottom: 8px;
+    }
+    .mood-filter::-webkit-scrollbar { display: block; height: 4px; }
+    .mood-filter::-webkit-scrollbar-track { background: transparent; }
+    .mood-filter::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--bada) 28%, transparent);
+      border-radius: 20px;
+    }
+    .mood-filter:hover::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--bada) 45%, transparent);
+    }
+  }
+
+  /* ───── 오늘의 온기 — "오늘 N개의 마음이 놓였어요" ───── */
+  .day-note {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--serif);
+    font-size: 13px; color: var(--mute); margin: 0 2px 12px;
+  }
+  .day-note .ic { color: var(--gyul); }
+
+  /* 새로고침 버튼은 배경색을 옅게 하고, 글자·아이콘도 조금 더 투명하게 해서 은은하게 보이도록 합니다. */
+  #reloadBtn {
+    background: color-mix(in srgb, var(--card) 45%, transparent);
+    color: color-mix(in srgb, var(--mute) 55%, transparent);
+  }
+  #reloadBtn:hover {
+    background: color-mix(in srgb, var(--card) 80%, transparent);
+    color: var(--mute);
+  }
+
+  /* ───── 좁은 화면(모바일) ─────
+     오늘의 표정 이모지가 상자 밖으로 삐져나오지 않도록, 화면 폭에 맞춰
+     칸 크기가 저절로 줄어들게 합니다. (5개씩 두 줄 배열은 그대로) */
+  @media (max-width: 440px) {
+    .faces { gap: 12px 6px; }
+    .faces button {
+      width: 100%; max-width: 60px; height: auto; aspect-ratio: 1 / 1;
+      padding: 5px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════ 1. 시작 ══════════ -->
+  <section class="screen on" id="s-start">
+    <div class="brand brand-lg" style="padding: 26px 0 22px">
+      <span class="mark" id="markLg"></span>
+      <div>
+        <div class="name">숨비<span class="dot">.</span></div>
+        <div class="rule"></div>
+        <p class="tag">턱까지 차오른 숨을, 여기서 길게 내쉬어요</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="localNotice" class="notice" style="display:none"></div>
+
+      <div class="field">
+        <label for="nick">어떤 이름으로 남길까요?</label>
+        <input id="nick" type="text" maxlength="12" placeholder="예: 바다보는곰" autocomplete="off" />
+        <p class="hint" style="margin:7px 0 0">실명 대신 편한 별명을 적어주세요. 언제든 바꿀 수 있어요.</p>
+      </div>
+
+      <div class="notice warn" id="publicNotice"></div>
+
+      <button class="btn-main" id="enterBtn"></button>
+      <div class="msg" id="startMsg"></div>
+    </div>
+
+    <p class="foot-help">
+      혼자 힘든 마음이 이어진다면 <b>자살예방상담전화 109</b> (24시간)<br />
+      제주광역정신건강복지센터 <b>064-717-3000</b>
+    </p>
+  </section>
+
+  <!-- ══════════ 2. 쓰기 ══════════ -->
+  <section class="screen" id="s-write">
+    <div class="topbar">
+      <div class="brand">
+        <span class="mark" id="markW"></span>
+        <div class="name">숨비<span class="dot">.</span></div>
+      </div>
+      <div class="tabs">
+        <button class="btn-text" id="toListBtn"></button>
+        <button class="btn-text" id="outBtn"></button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="field" style="margin-bottom:0">
+        <label style="margin-bottom:10px">오늘의 표정 <span class="hint" id="moodName"></span></label>
+        <div class="faces" id="faces"></div>
+      </div>
+    </div>
+
+    <div class="write-set">
+      <div class="jeju" id="jejuCard">
+        <div class="jeju-art" id="jArt"></div>
+        <div class="chip" id="jChip"></div>
+        <div class="kw" id="jKw"></div>
+        <div class="q" id="jQ"></div>
+        <div class="jeju-custom" id="jejuCustom" style="display:none">
+          <input id="customKw" type="text" maxlength="20" placeholder="예: 요즘 나의 밤" autocomplete="off" />
+        </div>
+        <div class="jeju-buttons">
+          <button class="jeju-shuffle" id="shuffleBtn"></button>
+          <button class="jeju-shuffle" id="customBtn"></button>
+        </div>
+      </div>
+
+      <div class="card write-card">
+        <div class="field" style="margin-bottom:18px">
+          <!-- 좁은 화면에서 힌트가 중간에 끊겨 마지막 글자만 다음 줄로 넘어가지 않도록,
+               nowrap 으로 문구를 통째로 묶어 자리가 모자라면 줄 단위로 내려가게 합니다. -->
+          <label for="text">떠오르는 대로 적어보세요 <span class="hint" style="white-space:nowrap">맞춤법은 신경 쓰지 않아도 돼요</span></label>
+          <textarea id="text" maxlength="3000" placeholder="한 줄이어도 괜찮아요."></textarea>
+          <div class="count" id="count">0자</div>
+        </div>
+
+        <button class="btn-main" id="saveBtn" style="margin-top:12px"></button>
+        <div class="msg" id="writeMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 방명록 ══════════ -->
+  <section class="screen" id="s-list">
+    <div class="topbar">
+      <div class="brand">
+        <span class="mark" id="markL"></span>
+        <div class="name">숨비<span class="dot">.</span></div>
+      </div>
+      <div class="tabs">
+        <button class="btn-text" id="toWriteBtn"></button>
+        <button class="btn-text" id="out2Btn"></button>
+      </div>
+    </div>
+
+    <div class="day-note" id="dayNote" style="display:none"></div>
+
+    <div class="filter">
+      <button class="sel" data-filter="all">모두의 방명록</button>
+      <button data-filter="mine">내가 쓴 글</button>
+      <button class="btn-text" id="reloadBtn" style="margin-left:auto"></button>
+    </div>
+
+    <!-- 같은 표정의 글만 골라 보는 마음 필터. 버튼은 스크립트가 채웁니다. -->
+    <div class="mood-filter" id="moodFilter"></div>
+
+    <div id="entries"></div>
+  </section>
+
+</div>
+
+<!-- ══════════ 숨 고르기 — 글을 남긴 뒤 한 번, 길게 내쉬는 시간 ══════════ -->
+<div class="breath" id="breath" role="status" aria-live="polite">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="line" id="breathLine">천천히, 들이쉬고</div>
+  <div class="skip">화면을 누르면 건너뛸 수 있어요</div>
+</div>
+
+<!-- ══════════ 배경음악 — 제주 바다, 오늘의 마음 ══════════ -->
+<div class="bgm" id="bgm">
+  <div class="bgm-panel" id="bgmPanel">
+    <div class="bgm-title">제주 바다, 오늘의 마음</div>
+    <div class="bgm-sub">오늘의 표정을 따라 결이 바뀌는 잔잔한 루프</div>
+    <div class="bgm-vol">
+      <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.75 8.25 11.47 3.53a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53L6.75 15.75H4.5A1.5 1.5 0 0 1 3 14.25v-4.5A1.5 1.5 0 0 1 4.5 8.25Z"/>
+        <path d="M16.463 8.288a5.25 5.25 0 0 1 0 7.424"/>
+        <path d="M19.114 5.636a9 9 0 0 1 0 12.728"/>
+      </svg>
+      <input type="range" id="bgmVol" min="0" max="100" value="55" step="1" aria-label="배경음악 볼륨" />
+    </div>
+  </div>
+  <div class="bgm-controls">
+    <button class="bgm-mini" id="bgmVolBtn" type="button" aria-label="음량 조절 열기" title="음량 조절">
+      <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.75 8.25 11.47 3.53a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53L6.75 15.75H4.5A1.5 1.5 0 0 1 3 14.25v-4.5A1.5 1.5 0 0 1 4.5 8.25Z"/>
+        <path d="M16.463 8.288a5.25 5.25 0 0 1 0 7.424"/>
+        <path d="M19.114 5.636a9 9 0 0 1 0 12.728"/>
+      </svg>
+    </button>
+    <button class="bgm-btn" id="bgmBtn" type="button" aria-label="배경음악 끄기" title="배경음악">
+      <svg class="ic bgm-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 0 1 0 1.971l-11.54 6.347a1.125 1.125 0 0 1-1.667-.985V5.653Z"/>
+      </svg>
+      <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   ① 설정 — Apps Script를 배포한 뒤, 받은 주소를 아래에 붙여넣으세요.
+      (설명서 3단계 참고. 붙여넣기 전에는 "연습 모드"로 동작합니다.)
+   ══════════════════════════════════════════════════════════ */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx53vQ4Nvpv1dMwHci0DPKPFRQlCxaVQJPV6SSxZk6wJQj38ATjJq7hiEnh-02-4pQVLw/exec";
+
+
+/* ══════════════════════════════════════════════════════════
+   ② 아이콘 — Heroicons v2 (MIT License, heroicons.com)
+      s:true 는 채워진(solid) 아이콘입니다.
+   ══════════════════════════════════════════════════════════ */
+const ICONS = {
+  sun:      { d: ["M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"] },
+  cloud:    { d: ["M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z"] },
+  cloudS:   { s: true, d: ["M4.5 9.75a6 6 0 0 1 11.573-2.226 3.75 3.75 0 0 1 4.133 4.303A4.5 4.5 0 0 1 18 20.25H6.75a5.25 5.25 0 0 1-2.23-10.004 6.072 6.072 0 0 1-.02-.496Z"] },
+  rain:     { d: ["M12 9.75v6.75m0 0-3-3m3 3 3-3m-8.25 6a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z"] },
+  bolt:     { d: ["m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"] },
+  sparkles: { d: ["M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"] },
+  mapPin:   { d: ["M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z", "M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"] },
+  tag:      { d: ["M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z", "M6 6h.008v.008H6V6Z"] },
+  pencil:   { d: ["m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"] },
+  book:     { d: ["M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"] },
+  refresh:  { d: ["M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"] },
+  heart:    { d: ["M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"] },
+  heartS:   { s: true, d: ["m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"] },
+  exit:     { d: ["M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"] },
+  users:    { d: ["M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"] },
+  info:     { d: ["m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"] },
+  check:    { d: ["M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"] },
+  smile:    { d: ["M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z"] }
+};
+
+/** 아이콘 하나를 <svg> 문자열로 만듭니다. size: "sm" | "lg" | 없음(기본 20px) */
+function icon(name, size) {
+  const it = ICONS[name];
+  const cls = "ic" + (size ? " ic-" + size : "");
+  const paint = it.s
+    ? 'fill="currentColor"'
+    : 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+  return '<svg class="' + cls + '" viewBox="0 0 24 24" ' + paint + ' aria-hidden="true">'
+       + it.d.map(function (d) { return '<path d="' + d + '"/>'; }).join("")
+       + '</svg>';
+}
+
+/** 브랜드 마크 — 제주 바다의 결 세 줄 */
+const MARK =
+  '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+    '<rect width="48" height="48" rx="14" fill="#2f6d8c"/>' +
+    '<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">' +
+      '<path d="M12 17q3-3.4 6 0t6 0t6 0t6 0" opacity=".45"/>' +
+      '<path d="M12 24q3-3.4 6 0t6 0t6 0t6 0" opacity=".75"/>' +
+      '<path d="M12 31q3-3.4 6 0t6 0t6 0t6 0"/>' +
+    '</g>' +
+  '</svg>';
+
+
+/* ══════════════════════════════════════════════════════════
+   ③ 내용 — 제주 키워드 카드와 마음 날씨
+   ══════════════════════════════════════════════════════════ */
+/** 글감 일러스트 — 테두리 없이 글감 배경 위에 은은하게 녹아드는 톤온톤 그림입니다.
+    밝은 부분은 흰빛(#fff), 옴폭한 곳은 옅은 그림자(#000)로만 그려서 카드 색이
+    무엇이든 저절로 어울립니다. 따뜻한 소재(해·꽃·감귤)엔 크림빛만 살짝 얹었습니다.
+    inner 는 48×48 안에 그린 그림이고, 화면에선 더 크게 키워 배경처럼 깔립니다. */
+function A(inner) {
+  return '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+       + inner + '</svg>';
+}
+/** 꽃 한 송이 — 중심 둘레로 꽃잎을 n장 두르고 가운데 점을 찍습니다. (유채·동백·벚꽃·수국·메밀) */
+function bloom(cx, cy, r, petal, mid, n) {
+  n = n || 6;
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * 2 * i / n - Math.PI / 2;
+    s += '<circle cx="' + (cx + Math.cos(a) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a) * r).toFixed(1)
+       + '" r="' + (r * 0.72).toFixed(1) + '" fill="' + petal + '"/>';
+  }
+  return s + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.6).toFixed(1) + '" fill="' + mid + '"/>';
+}
+
+/* 아래 일러스트는 모두 흰빛(#fff, 밝은 면)과 옅은 그림자(#000, 옴폭한 면)의 투명도만으로
+   그려서 어떤 배경색 위에서도 저절로 어울립니다. 해·꽃·감귤 등 따뜻한 소재엔 크림빛만 살짝. */
+const JEJU = [
+  { kw:"한라산", c:"#2f5d80", q:"천천히 올라야만 닿는 곳이 있어요. 요즘 당신이 오르는 중인 것은 무엇인가요?",
+    art:A('<path d="M4 41 24 11 44 41Z" fill="#fff" opacity=".17"/>'
+       + '<path d="M16.4 22.4 24 11l7.6 11.4c-2.6-1.6-5 1-7.6 1s-5-2.6-7.6-1z" fill="#fff" opacity=".55"/>'
+       + '<path d="M4 41 24 11 44 41" fill="none" stroke="#fff" stroke-width="1.2" opacity=".3"/>') },
+
+  { kw:"백록담", c:"#3a6274", q:"정상까지 오른 사람만 그 고요한 물을 봐요. 끝까지 가본 뒤에야 만난 마음이 있나요?",
+    art:A('<path d="M4 41c2-17 9.5-27 20-27s18 10 20 27z" fill="#fff" opacity=".16"/>'
+       + '<ellipse cx="24" cy="22" rx="8.4" ry="3.6" fill="#000" opacity=".1"/>'
+       + '<ellipse cx="24" cy="21.2" rx="8.4" ry="3.6" fill="#fff" opacity=".5"/>') },
+
+  { kw:"오름", c:"#4a6b3a", q:"낮지만 분명한 언덕이에요. 최근에 넘어본 작은 언덕 하나를 떠올려 볼까요?",
+    art:A('<path d="M2 42c0-11 7.5-19 16.5-19S35 31 35 42z" fill="#fff" opacity=".15"/>'
+       + '<path d="M15 42c0-12 8-20 17-20s17 8 17 20z" fill="#fff" opacity=".26"/>') },
+
+  { kw:"성산일출봉", c:"#b45a2c", q:"매일 새로 해가 떠요. 내일 아주 작게라도 기대되는 일 하나.",
+    art:A('<circle cx="24" cy="15" r="8.5" fill="#f3e6cd" opacity=".5"/>'
+       + '<path d="M4 42c2-11 7.5-18 10.5-18 1.7 0 2.2 1.7 3.5 1.7S22 24 24 24s2.2 1.4 3.5 1.4 1.9-1.7 3.6-1.7c3 0 8.5 7 10.5 18z" fill="#fff" opacity=".2"/>') },
+
+  { kw:"주상절리", c:"#3a4048", q:"뜨겁게 끓다 식으며 반듯한 기둥이 됐어요. 요즘 당신을 단단하게 다듬는 건 뭔가요?",
+    art:A('<g fill="#fff">'
+       + '<rect x="8" y="13" width="7.6" height="30" rx="1.6" opacity=".16"/>'
+       + '<rect x="16.4" y="17" width="7.6" height="26" rx="1.6" opacity=".26"/>'
+       + '<rect x="24.8" y="12" width="7.6" height="31" rx="1.6" opacity=".2"/>'
+       + '<rect x="33.2" y="18" width="7.6" height="25" rx="1.6" opacity=".3"/></g>'
+       + '<path d="M4 44q4.5-3 9 0t9 0 9 0 9 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/>') },
+
+  { kw:"우도", c:"#2f6d7a", q:"배를 타고 한 번 더 들어가야 나오는 섬이에요. 요즘 마음이 향하는 작은 섬은 어디인가요?",
+    art:A('<path d="M3 34h42v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#fff" opacity=".16"/>'
+       + '<path d="M9 34c1.7-8 7-11.5 15-11.5S37.3 26 39 34z" fill="#fff" opacity=".26"/>'
+       + '<path d="M31 17l2.6-3.4 2.6 3.4z" fill="#fff" opacity=".7"/>'
+       + '<rect x="31.4" y="17" width="5.2" height="12" rx="1" fill="#fff" opacity=".7"/>'
+       + '<rect x="31.4" y="21" width="5.2" height="2.8" fill="#000" opacity=".14"/>') },
+
+  { kw:"곶자왈", c:"#2c4f30", q:"돌밭인데도 숲이 자라요. 척박한 자리에서 자란 당신의 무언가를 적어보세요.",
+    art:A('<g fill="#000" opacity=".1"><rect x="13.5" y="30" width="3.4" height="12"/><rect x="28" y="30" width="3.4" height="12"/></g>'
+       + '<g fill="#fff"><circle cx="15" cy="24" r="9.5" opacity=".15"/><circle cx="31" cy="21" r="10.5" opacity=".26"/><circle cx="23" cy="30" r="8.5" opacity=".2"/></g>') },
+
+  { kw:"올레길", c:"#3f6b4f", q:"골목에서 시작해 바다로 이어지는 길. 요즘 걷고 있는 길은 어디쯤인가요?",
+    art:A('<path d="M2 43c0-13 44-13 44 0z" fill="#fff" opacity=".14"/>'
+       + '<path d="M22 43C22 31 33 30 33 21S18 12 26 5" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" opacity=".32"/>'
+       + '<rect x="29" y="4" width="5.2" height="5.2" rx="1.2" fill="#f3e6cd" opacity=".65"/>'
+       + '<rect x="29" y="9.6" width="5.2" height="5.2" rx="1.2" fill="#fff" opacity=".55"/>') },
+
+  { kw:"돌담", c:"#524b43", q:"구멍이 숭숭 뚫려 있어서 오히려 바람에 무너지지 않아요. 당신에게도 그런 틈이 있나요?",
+    art:A('<g fill="#fff" opacity=".2">'
+       + '<rect x="6" y="33" width="11" height="9" rx="3"/><rect x="18" y="33" width="10" height="9" rx="3"/><rect x="29" y="33" width="12" height="9" rx="3"/>'
+       + '<rect x="9" y="23" width="12" height="9" rx="3"/><rect x="22" y="23" width="11" height="9" rx="3"/><rect x="34" y="23" width="9" height="9" rx="3"/>'
+       + '<rect x="12" y="13" width="11" height="9" rx="3"/><rect x="24" y="13" width="11" height="9" rx="3"/></g>'
+       + '<g fill="none" stroke="#000" stroke-width="1" opacity=".1">'
+       + '<rect x="6" y="33" width="11" height="9" rx="3"/><rect x="18" y="33" width="10" height="9" rx="3"/><rect x="29" y="33" width="12" height="9" rx="3"/>'
+       + '<rect x="9" y="23" width="12" height="9" rx="3"/><rect x="22" y="23" width="11" height="9" rx="3"/><rect x="34" y="23" width="9" height="9" rx="3"/>'
+       + '<rect x="12" y="13" width="11" height="9" rx="3"/><rect x="24" y="13" width="11" height="9" rx="3"/></g>') },
+
+  { kw:"현무암", c:"#33373d", q:"구멍투성이인데 단단해요. 당신의 구멍 난 자리는 어디쯤인가요?",
+    art:A('<path d="M9 37c-4-3.5-3.5-13 3-17.5S30 15 36 19s5 13 .5 17S16 41 9 37z" fill="#fff" opacity=".2"/>'
+       + '<g fill="#000" opacity=".13"><circle cx="19" cy="25" r="2.4"/><circle cx="27" cy="22" r="1.8"/>'
+       + '<circle cx="25" cy="31" r="2.6"/><circle cx="33" cy="30" r="1.6"/><circle cx="15" cy="32" r="1.6"/></g>') },
+
+  { kw:"돌하르방", c:"#403d38", q:"몇백 년째 같은 자리를 지켜요. 당신이 변하지 않고 지켜온 것 하나.",
+    art:A('<path d="M24 6c-7 0-10.6 4.8-10.6 11.8 0 4.8.7 8.6 2.3 11.8C17.5 33 21 35.3 24 35.3s6.5-2.3 8.3-5.7c1.6-3.2 2.3-7 2.3-11.8C34.6 10.8 31 6 24 6z" fill="#fff" opacity=".2"/>'
+       + '<path d="M14 16C17.4 14 30.6 14 34 16" fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" opacity=".1"/>'
+       + '<circle cx="19" cy="21" r="2.4" fill="#000" opacity=".18"/>'
+       + '<circle cx="29" cy="21" r="2.4" fill="#000" opacity=".18"/>'
+       + '<path d="M24 23.5c-2 0-3.2 1.5-3.2 3 0 1.4 1.4 2.1 3.2 2.1s3.2-.7 3.2-2.1c0-1.5-1.2-3-3.2-3z" fill="#000" opacity=".1"/>'
+       + '<path d="M19 31.5h10" stroke="#000" stroke-width="1.6" stroke-linecap="round" opacity=".12" fill="none"/>') },
+
+  { kw:"정낭", c:"#5f5340", q:"긴 막대 세 개로 마음을 전해요. 지금 당신의 문은 열려 있나요, 닫혀 있나요?",
+    art:A('<g fill="#fff" opacity=".22"><rect x="9" y="13" width="6" height="24" rx="2.6"/><rect x="33" y="13" width="6" height="24" rx="2.6"/></g>'
+       + '<g fill="#fff" opacity=".5"><rect x="12" y="18" width="24" height="3" rx="1.5"/>'
+       + '<rect x="12" y="25" width="24" height="3" rx="1.5"/><rect x="12" y="32" width="24" height="3" rx="1.5"/></g>') },
+
+  { kw:"초가집", c:"#6e5636", q:"지붕을 촘촘히 엮어 바람을 견뎌요. 요즘 당신을 지켜주는 지붕은 무엇인가요?",
+    art:A('<path d="M6 24c3-9 33-9 36 0z" fill="#fff" opacity=".24"/>'
+       + '<rect x="11" y="23" width="26" height="16" rx="1.6" fill="#fff" opacity=".15"/>'
+       + '<rect x="20" y="29" width="8" height="10" rx="1" fill="#000" opacity=".13"/>'
+       + '<g stroke="#000" stroke-width="1" opacity=".08" fill="none"><path d="M12 20h24M14 16h20"/></g>') },
+
+  { kw:"해녀", c:"#134e5c", q:"숨을 참고 들어갔다가 숨비소리로 길게 뱉어내죠. 지금 참고 있는 숨이 있다면?",
+    art:A('<circle cx="21" cy="22" r="11" fill="#fff" opacity=".2"/>'
+       + '<circle cx="17" cy="21" r="3.6" fill="#fff" opacity=".55"/>'
+       + '<circle cx="25" cy="21" r="3.6" fill="#fff" opacity=".55"/>'
+       + '<g fill="none" stroke="#000" stroke-width="1.1" opacity=".16" stroke-linecap="round">'
+       + '<circle cx="17" cy="21" r="3.6"/><circle cx="25" cy="21" r="3.6"/><path d="M20.6 21h.8"/></g>'
+       + '<circle cx="35" cy="31" r="5" fill="#f3e6cd" opacity=".5"/>') },
+
+  { kw:"조랑말", c:"#5c4835", q:"작은 몸으로 오래 달려요. 당신이 오래 붙잡고 달려온 것 하나.",
+    art:A('<path d="M15 14 12 6.5 18.5 12z" fill="#fff" opacity=".2"/>'
+       + '<path d="M29 14 32 6.5 25.5 12z" fill="#fff" opacity=".2"/>'
+       + '<ellipse cx="22" cy="24" rx="9.6" ry="11.6" fill="#fff" opacity=".2"/>'
+       + '<ellipse cx="22" cy="29.6" rx="6" ry="5" fill="#fff" opacity=".33"/>'
+       + '<path d="M22 12c-1.7.4-2.7 2-2.5 4 .8-1.1 1.7-1.6 2.5-1.6s1.7.5 2.5 1.6c.2-2-.8-3.6-2.5-4z" fill="#000" opacity=".1"/>'
+       + '<circle cx="18" cy="22.5" r="1.8" fill="#000" opacity=".2"/>'
+       + '<circle cx="26" cy="22.5" r="1.8" fill="#000" opacity=".2"/>') },
+
+  { kw:"바다", c:"#1f5570", q:"매일 같은 자리에 있지만 얼굴은 늘 달라요. 오늘 당신의 바다는 어떤 색인가요?",
+    art:A('<g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round">'
+       + '<path d="M8 17q4-4 8 0t8 0 8 0 8 0" opacity=".28"/>'
+       + '<path d="M6 26q4-4 8 0t8 0 8 0 8 0" opacity=".5"/>'
+       + '<path d="M6 35q4-4 8 0t8 0 8 0 8 0" opacity=".75"/></g>') },
+
+  { kw:"협재 바다", c:"#1f7a74", q:"얕은 곳은 속까지 비쳐요. 요즘 누구에게 속마음까지 비춰 보이고 싶은가요?",
+    art:A('<path d="M4 20h40v7H4z" fill="#fff" opacity=".28"/>'
+       + '<path d="M4 27h40v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#f3e6cd" opacity=".4"/>'
+       + '<path d="M24 20c1.2-6 5.6-9 9.5-9s8.3 3 9.5 9z" fill="#fff" opacity=".2"/>') },
+
+  { kw:"노을", c:"#a8442e", q:"하루가 저무는 색이에요. 오늘 하루를 색 하나로 칠한다면?",
+    art:A('<circle cx="24" cy="24" r="9" fill="#f3e6cd" opacity=".55"/>'
+       + '<path d="M4 28h40v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#fff" opacity=".2"/>'
+       + '<path d="M9 33q4-2 8 0t8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".4"/>') },
+
+  { kw:"제주의 밤", c:"#1e2440", q:"제주의 밤은 유난히 깜깜해요. 아직 아무한테도 말 못 한 마음 하나.",
+    art:A('<path d="M32 10a13 13 0 1 0 7 21 15 15 0 0 1-7-21z" fill="#fff" opacity=".28"/>'
+       + '<g fill="#f3e6cd" opacity=".6"><path d="M13 15l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/>'
+       + '<circle cx="11" cy="27" r="1.3"/><circle cx="18" cy="34" r="1.1"/></g>') },
+
+  { kw:"제주 바람", c:"#3f6c7a", q:"제주엔 늘 바람이 불어요. 요즘 당신을 가장 많이 흔드는 건 뭔가요?",
+    art:A('<g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round">'
+       + '<path d="M6 18h18a4.2 4.2 0 1 0-4.2-4.2" opacity=".4"/>'
+       + '<path d="M6 27h24a4.2 4.2 0 1 1-4.2 4.2" opacity=".6"/>'
+       + '<path d="M6 36h14" opacity=".3"/></g>') },
+
+  { kw:"감귤", c:"#b8571a", q:"껍질을 까야 단맛이 나와요. 요즘 당신의 껍질 안에는 뭐가 들어 있나요?",
+    art:A('<path d="M24 13.5V8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>'
+       + '<ellipse cx="29.5" cy="9.5" rx="4.8" ry="2.3" fill="#fff" opacity=".45" transform="rotate(-26 29.5 9.5)"/>'
+       + '<circle cx="24" cy="26" r="13" fill="#f3e6cd" opacity=".5"/>'
+       + '<circle cx="18.5" cy="21.5" r="2.4" fill="#fff" opacity=".35"/>') },
+
+  { kw:"유채꽃", c:"#a8741a", q:"온통 노랗게 흐드러진 봄. 요즘 당신을 환하게 만드는 건 뭔가요?",
+    art:A('<g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".28"><path d="M15 42V26M24 42V21M33 42V28"/></g>'
+       + bloom(15, 22, 4.6, "rgba(243,230,205,.55)", "rgba(255,255,255,.6)", 4)
+       + bloom(24, 17, 5.4, "rgba(243,230,205,.55)", "rgba(255,255,255,.6)", 4)
+       + bloom(33, 24, 4.6, "rgba(243,230,205,.55)", "rgba(255,255,255,.6)", 4)) },
+
+  { kw:"벚꽃", c:"#9c5570", q:"활짝 피어도 며칠뿐이라 더 눈에 담게 돼요. 지금 곁에서 담아두고 싶은 순간은?",
+    art:A(bloom(24, 23, 8.6, "rgba(255,255,255,.32)", "rgba(243,230,205,.65)", 5)
+       + bloom(12, 12, 4, "rgba(255,255,255,.24)", "rgba(255,255,255,.42)", 5)
+       + bloom(37, 15, 3.4, "rgba(255,255,255,.24)", "rgba(255,255,255,.42)", 5)) },
+
+  { kw:"수국", c:"#545ea0", q:"같은 흙에서 피어도 색이 저마다 달라요. 요즘 당신은 어떤 색으로 피어 있나요?",
+    art:A('<path d="M14 29c-6 3-7 9-1 10s7-4 7-4z" fill="#fff" opacity=".16"/>'
+       + '<path d="M34 29c6 3 7 9 1 10s-7-4-7-4z" fill="#fff" opacity=".16"/>'
+       + [[24,16],[18,20],[30,20],[21,26],[27,26],[24,21]].map(function(p){ return bloom(p[0], p[1], 3.3, "rgba(255,255,255,.3)", "rgba(255,255,255,.55)", 4); }).join("")) },
+
+  { kw:"동백꽃", c:"#8a2436", q:"질 때 꽃잎이 아니라 통째로 떨어져요. 최근에 통째로 놓아버린 게 있나요?",
+    art:A('<ellipse cx="35" cy="31" rx="4" ry="2.1" fill="#fff" opacity=".18" transform="rotate(28 35 31)"/>'
+       + bloom(23, 23, 8.6, "rgba(255,255,255,.32)", "rgba(243,230,205,.6)", 6)
+       + '<circle cx="23" cy="23" r="2.6" fill="#fff" opacity=".55"/>') },
+
+  { kw:"억새", c:"#8a6a41", q:"바람에 눕지만 부러지진 않아요. 요즘 당신을 눕히는 바람은 무엇인가요?",
+    art:A('<g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".3">'
+       + '<path d="M15 42q-1-11 1-18"/><path d="M24 43q-.5-13 0-20"/><path d="M33 42q1-11-1-18"/></g>'
+       + '<g fill="#fff" opacity=".5"><ellipse cx="15.4" cy="19" rx="3.4" ry="6" transform="rotate(-12 15.4 19)"/>'
+       + '<ellipse cx="24" cy="16" rx="3.6" ry="6.6"/>'
+       + '<ellipse cx="32.6" cy="19" rx="3.4" ry="6" transform="rotate(12 32.6 19)"/></g>') },
+
+  { kw:"폭포", c:"#2f6a72", q:"높은 데서 떨어져도 아래에선 잔잔해져요. 쏟아낸 뒤 당신은 어떻게 가라앉나요?",
+    art:A('<rect x="12" y="7" width="8" height="32" fill="#fff" opacity=".16"/>'
+       + '<rect x="28" y="7" width="8" height="32" fill="#fff" opacity=".16"/>'
+       + '<rect x="20" y="7" width="8" height="30" fill="#fff" opacity=".42"/>'
+       + '<g stroke="#fff" stroke-width="1.2" opacity=".5"><path d="M22.5 10v22M25.5 10v22"/></g>'
+       + '<ellipse cx="24" cy="38" rx="11" ry="3.4" fill="#fff" opacity=".3"/>') },
+
+  { kw:"메밀꽃", c:"#6f6144", q:"바람이 불면 밭이 하얗게 일렁여요. 요즘 당신 마음을 살랑이게 하는 건 뭔가요?",
+    art:A('<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".26"><path d="M17 42V24M25 42V20M33 42V26"/></g>'
+       + '<g fill="#fff" opacity=".18"><ellipse cx="20" cy="31" rx="3.2" ry="1.7" transform="rotate(-30 20 31)"/>'
+       + '<ellipse cx="30" cy="33" rx="3.2" ry="1.7" transform="rotate(30 30 33)"/></g>'
+       + [[17,22],[25,18],[33,24]].map(function(p){ return bloom(p[0], p[1], 3.4, "rgba(255,255,255,.55)", "rgba(243,230,205,.7)", 5); }).join("")) }
+];
+
+/* ── 오늘의 표정 — 제주 모티프 열 ──
+   이 일기장의 차별점: 감정마다 제주의 다른 풍경을 캐릭터로 그렸습니다.
+   기쁨=감귤, 설렘=조랑말, 감사=유채꽃, 평온=한라산, 덤덤=돌하르방,
+   지침=해녀, 불안=제주의 밤, 슬픔=동백, 화남=오름, 외로움=등대.
+   한 가족처럼 톤을 맞췄습니다(먹색 #463f39 이목구비, 밝은 배경엔 크림색 선).
+   n : 화면에 보이는 이름(그리고 시트에 저장되는 이름). 기존 이름은 그대로 두어야
+       예전에 남긴 글도 계속 같은 표정으로 보입니다.
+   c : 고른 표시(원형 배경·링)에 쓰는 그 모티프의 대표색.
+   svg : 40x40 안에 그린 그림. */
+
+const FEAT  = 'fill="none" stroke="#463f39" stroke-width="2" stroke-linecap="round"';        // 먹색 이목구비
+const FEATJ = 'fill="none" stroke="#463f39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+
+/* 돌하르방(덤덤) 공통 부품 */
+const HALB_HEAD = (c) =>
+  '<path d="M20 3C12.8 3 9 7.4 9 14c0 4.5.6 8 2 11 1.7 3.6 4.9 6 9 6s7.3-2.4 9-6' +
+  'c1.4-3 2-6.5 2-11 0-6.6-3.8-11-11-11z" fill="' + c + '"/>';
+const HALB_BRIM =
+  '<path d="M10.8 12.6C14 10.5 26 10.5 29.2 12.6" fill="none" stroke="#463f39"' +
+  ' stroke-width="1.4" stroke-linecap="round" opacity=".16"/>';
+const HALB_NOSE =
+  '<path d="M20 19.4c-1.6 0-2.6 1.2-2.6 2.5 0 1.1 1.1 1.7 2.6 1.7s2.6-.6 2.6-1.7' +
+  'c0-1.3-1-2.5-2.6-2.5z" fill="#463f39" opacity=".14"/>';
+
+const FACES = [
+  /* 기쁨 — 감귤 */
+  { n:"기쁨", c:"#e7a44b", bg:"#fce6cd", svg:
+    '<path d="M20 9V5.5" fill="none" stroke="#7a5a34" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<ellipse cx="24" cy="6.4" rx="3.4" ry="1.7" fill="#7fae52" transform="rotate(-26 24 6.4)"/>' +
+    '<circle cx="20" cy="22" r="13.6" fill="#e7a44b"/>' +
+    '<circle cx="12.6" cy="24.4" r="2.1" fill="#fff" opacity=".22"/>' +
+    '<circle cx="27.4" cy="24.4" r="2.1" fill="#fff" opacity=".22"/>' +
+    /* 활짝 뜬 반짝이는 눈 + 크게 벌린 웃음 */
+    '<circle cx="15.4" cy="20.2" r="2" fill="#5a3f1e"/>' +
+    '<circle cx="24.6" cy="20.2" r="2" fill="#5a3f1e"/>' +
+    '<circle cx="14.6" cy="19.4" r=".6" fill="#fff"/>' +
+    '<circle cx="23.8" cy="19.4" r=".6" fill="#fff"/>' +
+    '<path d="M14.6 24.6q5.4 5.8 10.8 0z" fill="#5a3f1e"/>' },
+
+  /* 설렘 — 조랑말 */
+  { n:"설렘", c:"#c99a68", bg:"#ffcede", svg:
+    '<path d="M13.5 12 11 5.6 16.6 10z" fill="#c99a68"/>' +
+    '<path d="M26.5 12 29 5.6 23.4 10z" fill="#c99a68"/>' +
+    '<path d="M14 11 12.7 7.6 15.6 10z" fill="#8a6a45"/>' +
+    '<path d="M26 11 27.3 7.6 24.4 10z" fill="#8a6a45"/>' +
+    '<ellipse cx="20" cy="21" rx="9.4" ry="11.4" fill="#c99a68"/>' +
+    '<ellipse cx="20" cy="26.6" rx="6.2" ry="5" fill="#d9b487"/>' +
+    '<path d="M20 9c-1.6.4-2.6 2-2.4 3.9.8-1 1.6-1.5 2.4-1.5s1.6.5 2.4 1.5c.2-1.9-.8-3.5-2.4-3.9z" fill="#8a6a45"/>' +
+    '<circle cx="16" cy="18.6" r="1.7" fill="#463f39"/>' +
+    '<circle cx="24" cy="18.6" r="1.7" fill="#463f39"/>' +
+    '<ellipse cx="17.9" cy="27" rx="1" ry="1.3" fill="#463f39" opacity=".5"/>' +
+    '<ellipse cx="22.1" cy="27" rx="1" ry="1.3" fill="#463f39" opacity=".5"/>' +
+    '<path d="M17.6 29.6q2.4 1.4 4.8 0" ' + FEAT + '/>' +
+    '<path d="M31 9l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#ecd08f"/>' +
+    '<path d="M8.6 13l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z" fill="#ecd08f"/>' },
+
+  /* 감사 — 유채꽃 */
+  { n:"감사", c:"#e3b12f", bg:"#faefc4", svg:
+    '<circle cx="20" cy="10.6" r="5" fill="#eabf3a"/>' +
+    '<circle cx="28.1" cy="15.3" r="5" fill="#eabf3a"/>' +
+    '<circle cx="28.1" cy="24.7" r="5" fill="#eabf3a"/>' +
+    '<circle cx="20" cy="29.4" r="5" fill="#eabf3a"/>' +
+    '<circle cx="11.9" cy="24.7" r="5" fill="#eabf3a"/>' +
+    '<circle cx="11.9" cy="15.3" r="5" fill="#eabf3a"/>' +
+    '<circle cx="20" cy="20" r="7.6" fill="#f0d97a"/>' +
+    /* 감동해 지그시 감은 ∧∧ 눈 + 발그레 볼 + 잔잔한 미소 */
+    '<circle cx="15.4" cy="21.4" r="1.5" fill="#e79a86" opacity=".55"/>' +
+    '<circle cx="24.6" cy="21.4" r="1.5" fill="#e79a86" opacity=".55"/>' +
+    '<path d="M14.6 19.8q1.9 -1.8 3.8 0" ' + FEAT + '/>' +
+    '<path d="M21.6 19.8q1.9 -1.8 3.8 0" ' + FEAT + '/>' +
+    '<path d="M17.4 22.8q2.6 1.6 5.2 0" ' + FEAT + '/>' },
+
+  /* 평온 — 한라산 */
+  { n:"평온", c:"#7d99b0", bg:"#dbe8f4", svg:
+    '<path d="M20 7.5c-.9 0-1.6.5-2 1.4L9 28.4c-.6 1.3.3 2.6 1.8 2.6h18.4c1.5 0 2.4-1.3 1.8-2.6L22 8.9c-.4-.9-1.1-1.4-2-1.4z" fill="#7d99b0"/>' +
+    '<path d="M20 7.5c-.9 0-1.6.5-2 1.4l-2.7 6c1.4 1.1 2.7-.5 4.7-.5s3.3 1.6 4.7.5l-2.7-6c-.4-.9-1.1-1.4-2-1.4z" fill="#eef2f5"/>' +
+    /* 나른하게 반쯤 감은 눈 + 옅은 평온한 입 (거의 일자) */
+    '<path d="M15.2 21.8h3.7" ' + FEAT + '/>' +
+    '<path d="M21.1 21.8h3.7" ' + FEAT + '/>' +
+    '<path d="M17.8 25.4q2.2 .9 4.4 0" ' + FEAT + '/>' },
+
+  /* 덤덤 — 돌하르방 */
+  { n:"덤덤", c:"#9aa0a4", bg:"#eae9e5", svg:
+    HALB_HEAD("#9aa0a4") + HALB_BRIM +
+    '<circle cx="12.5" cy="21.4" r=".9" fill="#463f39" opacity=".14"/>' +
+    '<circle cx="27.6" cy="23" r="1" fill="#463f39" opacity=".14"/>' +
+    HALB_NOSE +
+    '<circle cx="14.8" cy="16.8" r="2.4" fill="#463f39"/>' +
+    '<circle cx="25.2" cy="16.8" r="2.4" fill="#463f39"/>' +
+    '<path d="M15 25.4h10" ' + FEAT + '/>' },
+
+  /* 지침 — 해녀 */
+  { n:"지침", c:"#3f6d7a", bg:"#d2e8e2", svg:
+    '<circle cx="20" cy="20" r="14.5" fill="#3f6d7a"/>' +
+    '<path d="M6 20h4M30 20h4" fill="none" stroke="#2c4f5a" stroke-width="2" stroke-linecap="round"/>' +
+    '<circle cx="14.6" cy="20" r="4.4" fill="#cfe6ef" stroke="#2c3a3f" stroke-width="1.6"/>' +
+    '<circle cx="25.4" cy="20" r="4.4" fill="#cfe6ef" stroke="#2c3a3f" stroke-width="1.6"/>' +
+    '<path d="M19 20h2" fill="none" stroke="#2c3a3f" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M12.7 20.6q1.9 1.3 3.8 0" fill="none" stroke="#2c3a3f" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M23.5 20.6q1.9 1.3 3.8 0" fill="none" stroke="#2c3a3f" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M31.6 22.6c-1.3 2-1.3 3.3 0 3.3s1.3-1.3 0-3.3z" fill="#bfe0ee"/>' +
+    '<path d="M17.6 28.4q2.4-1 4.8 0" fill="none" stroke="#eaf2f4" stroke-width="2" stroke-linecap="round"/>' },
+
+  /* 불안 — 제주의 밤 */
+  { n:"불안", c:"#3b4a6b", bg:"#d6dbe8", svg:
+    '<circle cx="20" cy="20" r="14.5" fill="#3b4a6b"/>' +
+    '<path d="M27 10.6a4.6 4.6 0 1 0 3.4 7.6 5.6 5.6 0 0 1-3.4-7.6z" fill="#ece6c9"/>' +
+    '<circle cx="11.6" cy="13" r="1" fill="#ece6c9"/>' +
+    '<circle cx="10.9" cy="21" r=".8" fill="#ece6c9"/>' +
+    '<path d="M13.6 17.6 16.6 16.6" fill="none" stroke="#ece6c9" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M26.4 17.6 23.4 16.6" fill="none" stroke="#ece6c9" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<circle cx="15.2" cy="20.6" r="1.7" fill="#ece6c9"/>' +
+    '<circle cx="24.8" cy="20.6" r="1.7" fill="#ece6c9"/>' +
+    '<path d="M16.4 26q1.7-1.4 3.4 0t3.4 0" fill="none" stroke="#ece6c9" stroke-width="2" stroke-linecap="round"/>' },
+
+  /* 슬픔 — 동백 */
+  { n:"슬픔", c:"#c9485a", bg:"#e0c9d1", svg:
+    '<circle cx="20" cy="10.6" r="5.2" fill="#c33b4b"/>' +
+    '<circle cx="28.4" cy="15.4" r="5.2" fill="#c33b4b"/>' +
+    '<circle cx="28.4" cy="24.6" r="5.2" fill="#c33b4b"/>' +
+    '<circle cx="20" cy="29.4" r="5.2" fill="#c33b4b"/>' +
+    '<circle cx="11.6" cy="24.6" r="5.2" fill="#c33b4b"/>' +
+    '<circle cx="11.6" cy="15.4" r="5.2" fill="#c33b4b"/>' +
+    '<circle cx="20" cy="20" r="7.6" fill="#cf6274"/>' +
+    '<circle cx="17.2" cy="19" r="1.6" fill="#463f39"/>' +
+    '<circle cx="22.8" cy="19" r="1.6" fill="#463f39"/>' +
+    '<path d="M14.9 20.6c-1.2 1.8-1.2 2.9 0 2.9s1.2-1.1 0-2.9z" fill="#bfe0ee"/>' +
+    '<path d="M17.4 24.4q2.6-1.8 5.2 0" ' + FEAT + '/>' },
+
+  /* 화남 — 오름 */
+  { n:"화남", c:"#6f8f4a", bg:"#dfebcb", svg:
+    '<path d="M15 11c-1.2-1.2-1.2-2.6 0-3.8" fill="none" stroke="#b7bcae" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M20 10c-1.2-1.2-1.2-2.6 0-3.8" fill="none" stroke="#b7bcae" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M25 11c-1.2-1.2-1.2-2.6 0-3.8" fill="none" stroke="#b7bcae" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M5 30.5c0-9.4 6.4-15.5 15-15.5s15 6.1 15 15.5z" fill="#6f8f4a"/>' +
+    '<path d="M12.4 20.4 16 22.2" ' + FEAT + '/>' +
+    '<path d="M27.6 20.4 24 22.2" ' + FEAT + '/>' +
+    '<circle cx="15" cy="24" r="1.7" fill="#463f39"/>' +
+    '<circle cx="25" cy="24" r="1.7" fill="#463f39"/>' +
+    '<path d="M15.8 28q4.2-2.4 8.4 0" ' + FEAT + '/>' },
+
+  /* 외로움 — 등대 (밤바다에 혼자 불을 밝히고 서 있는 모습) */
+  { n:"외로움", c:"#8a7f96", bg:"#e6d7f4", svg:
+    '<path d="M20 3.4 22.6 6.6H17.4z" fill="#6d637d"/>' +
+    '<rect x="16.8" y="6.6" width="6.4" height="4.6" rx="1.2" fill="#ecd08f"/>' +
+    '<path d="M12.2 8.9h3M24.8 8.9h3" fill="none" stroke="#ecd08f" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M15.8 11.2h8.4" fill="none" stroke="#6d637d" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M16.4 12 14 34h12L23.6 12z" fill="#8a7f96"/>' +
+    '<path d="M16 16h8l.4 3.5h-8.8z" fill="#ece6c9" opacity=".85"/>' +
+    /* 살짝 처진 눈 + 옅게 다문 쓸쓸한 입 */
+    '<circle cx="17.4" cy="24" r="1.6" fill="#463f39"/>' +
+    '<circle cx="22.6" cy="24" r="1.6" fill="#463f39"/>' +
+    '<path d="M18 28.2q2-1.2 4 0" ' + FEAT + '/>' +
+    '<path d="M7.5 35.8q2.5-1.4 5 0M27.5 35.8q2.5-1.4 5 0" fill="none" stroke="#9db6c4" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>' +
+    '<ellipse cx="20" cy="34.6" rx="8.4" ry="1.8" fill="#463f39" opacity=".08"/>' }
+];
+
+/** 예전 '마음 날씨'로 남긴 글도 계속 보이게 하는 대응표. 지우지 마세요. */
+const OLD_MOODS = {
+  "맑음": "sun", "조금 흐림": "cloud", "흐림": "cloudS",
+  "비": "rain", "폭풍": "bolt", "무지개": "sparkles"
+};
+
+const faceOf = (name) => FACES.filter((f) => f.n === name)[0] || null;
+const keywordColor = (kw) => (JEJU.filter((j) => j.kw === kw)[0] || {}).c || "#8b9099";
+
+/** 그 표정의 대표색. 예전 날씨 이름 등 표정이 없으면 은은한 회색을 씁니다.
+    방명록에서 글상자 배경·글쓴이 점 색으로 씁니다. */
+const moodColor = (name) => (faceOf(name) || {}).c || "#8b9099";
+
+/** 그 표정의 글상자 배경색. 표정마다 서로 또렷이 구분되도록 직접 고른 옅은 색입니다.
+    표정이 없으면(예전 날씨 이름 등) 빈 값 → 기본 카드색을 그대로 씁니다. */
+const moodBg = (name) => (faceOf(name) || {}).bg || "";
+
+/** 글감 뒤에 '을/를'을 받침에 맞게 붙입니다. (한라산→한라산을, 바다→바다를) */
+function withJosa(kw) {
+  const code = kw.charCodeAt(kw.length - 1) - 0xac00;
+  if (code < 0 || code > 11171) return kw + "를";   // 한글이 아니면 기본 '를'
+  return kw + ((code % 28) !== 0 ? "을" : "를");     // 받침이 있으면 '을', 없으면 '를'
+}
+
+/** 방명록에 제목처럼 보여줄 글감 문구.
+    제주 글감이면 '한라산을 바라보며'처럼, 직접 적은 글감이면 그대로 보여줍니다. */
+function topicLabel(kw) {
+  if (!kw) return "";
+  const isJeju = JEJU.some((j) => j.kw === kw);
+  return isJeju ? withJosa(kw) + " 바라보며" : kw;
+}
+
+/** 표정 하나를 <svg> 문자열로 만듭니다. size: "sm" | 없음(기본 36px) */
+function face(f, size) {
+  return '<svg class="fc' + (size ? " fc-" + size : "") + '" viewBox="0 0 40 40" aria-hidden="true">'
+       + f.svg + '</svg>';
+}
+
+/** 글에 붙은 표정 그림. 예전 날씨 이름이면 예전 아이콘으로 보여줍니다. */
+function moodMark(name) {
+  const f = faceOf(name);
+  if (f) return face(f, "sm");
+  return icon(OLD_MOODS[name] || "smile", "sm");
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   ④ 상태
+   ══════════════════════════════════════════════════════════ */
+const OFFLINE = !SCRIPT_URL.startsWith("http");
+const $ = (id) => document.getElementById(id);
+
+let me = "";        // 닉네임
+let card = null;    // 지금 보고 있는 제주 카드
+let mood = null;    // 고른 오늘의 표정
+let feed = [];      // 불러온 글 목록
+let filter = "all"; // "all" | "mine"
+let moodFilter = ""; // 같은 표정만 골라 보기. 빈 값이면 모든 마음
+
+/** 브라우저에만 남는 기록 — 비밀번호 대신 쓰는 최소한의 표시입니다.
+    저장 공간이 꽉 차면 set이 false를 돌려줍니다. */
+const store = {
+  get: (k, fb) => { try { return JSON.parse(localStorage.getItem("maeum:" + k)) ?? fb; } catch { return fb; } },
+  set: (k, v) => {
+    try { localStorage.setItem("maeum:" + k, JSON.stringify(v)); return true; }
+    catch { return false; }
+  }
+};
+let myIds  = store.get("myIds", []);   // 내가 쓴 글 id
+let likedIds = store.get("liked", []); // 내가 공감한 글 id
+
+function show(name) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("on"));
+  $("s-" + name).classList.add("on");
+  document.body.classList.toggle("in-diary", name !== "start");  // 배경음악 버튼은 일기장 안에서만
+  // 일기장에 처음 들어오면 배경음악을 자동으로 켭니다. (버튼 클릭이라는 사용자 동작 안에서 호출)
+  if (name !== "start" && window.__bgmAutoStart) window.__bgmAutoStart();
+  window.scrollTo(0, 0);
+}
+function say(el, text, kind) {
+  el.className = "msg" + (kind ? " " + kind : "");
+  el.innerHTML = text ? (kind === "ok" ? icon("check", "sm") : kind === "err" ? icon("info", "sm") : "") : "";
+  if (text) el.append(text);
+}
+
+/** 오늘 날짜를 'YYYY-MM-DD'로 만듭니다.
+    toISOString()은 세계 표준시라서 한국의 자정~아침 사이에 쓰면
+    전날 날짜가 되는 문제가 있어, 기기의 현지 날짜로 만듭니다. */
+function localDate(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-"
+       + String(d.getMonth() + 1).padStart(2, "0") + "-"
+       + String(d.getDate()).padStart(2, "0");
+}
+
+/** 방명록에 보여줄 날짜. 오늘·어제는 말로, 그 전은 날짜 그대로. */
+function niceDate(s) {
+  if (!s) return "";
+  if (s === localDate()) return "오늘";
+  if (s === localDate(new Date(Date.now() - 86400000))) return "어제";
+  return s;
+}
+
+/* ── 숨 고르기 ──
+   글을 남긴 직후 한 번, 빛 방울을 따라 숨을 골라봅니다. (숨비소리처럼)
+   화면을 누르면 건너뛰고, '움직임 줄이기' 설정이 켜져 있으면 바로 넘어갑니다. */
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function breathe(done) {
+  if (REDUCED_MOTION) return done();
+
+  const box = $("breath"), line = $("breathLine");
+  const timers = [];
+  const finish = () => {
+    timers.forEach(clearTimeout);
+    box.classList.remove("on");
+    box.removeEventListener("click", finish);
+    done();
+  };
+
+  line.textContent = "천천히, 들이쉬고";
+  box.classList.add("on");
+  box.addEventListener("click", finish);
+  timers.push(
+    setTimeout(() => { line.textContent = "잠깐 머금었다가"; }, 2700),
+    setTimeout(() => { line.textContent = "후ー 길게 내쉬어요"; }, 3700),
+    setTimeout(finish, 8200)
+  );
+}
+
+/* ── 서버 통신 ──
+   Apps Script는 preflight(OPTIONS) 요청에 응답하지 않습니다.
+   Content-Type을 text/plain으로 보내면 preflight 자체가 생기지 않습니다. */
+async function api(action, data) {
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ action }, data))
+  });
+  if (!res.ok) throw new Error("서버 응답 오류 (" + res.status + ")");
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "알 수 없는 오류");
+  return out;
+}
+
+/* ── 연습 모드용 저장소 (이 브라우저 안에만 쌓입니다) ── */
+const localFeed = {
+  list() { return store.get("feed", []); },
+  /** 브라우저 저장 공간(보통 5MB)이 꽉 찼으면 false를 돌려줍니다. */
+  add(entry) {
+    const a = this.list();
+    a.unshift(entry);
+    return store.set("feed", a);
+  },
+  like(id, delta) {
+    const d = Number(delta) === -1 ? -1 : 1;   // -1이면 취소, 그 외엔 공감(+1)
+    const a = this.list();
+    const hit = a.filter((e) => e.id === id)[0];
+    if (hit) { hit.likes = Math.max(0, (hit.likes || 0) + d); store.set("feed", a); return hit.likes; }
+    return 0;
+  }
+};
+
+
+/* ══════════════════════════════════════════════════════════
+   ⑤ 화면 그리기
+   ══════════════════════════════════════════════════════════ */
+["markLg", "markW", "markL"].forEach((id) => { $(id).innerHTML = MARK; });
+
+$("enterBtn").innerHTML   = icon("book") + "방명록 들어가기";
+$("toListBtn").innerHTML  = icon("users", "sm") + "모두의 방명록";
+$("toWriteBtn").innerHTML = icon("pencil", "sm") + "오늘 쓰기";
+$("outBtn").innerHTML     = icon("exit", "sm") + "나가기";
+$("out2Btn").innerHTML    = icon("exit", "sm") + "나가기";
+$("shuffleBtn").innerHTML = icon("refresh", "sm") + "다른 제주 보기";
+$("customBtn").innerHTML  = icon("pencil", "sm") + "직접 적기";
+$("saveBtn").innerHTML    = icon("pencil") + "방명록에 남기기";
+$("reloadBtn").innerHTML  = icon("refresh", "sm") + "새로고침";
+$("jChip").innerHTML      = icon("mapPin", "sm") + "제주";
+
+$("publicNotice").innerHTML = icon("info", "sm")
+  + "<div>여기에 남긴 글은 <b>모두에게 공개</b>되고, 다른 사람이 공감을 눌러줄 수 있어요. "
+  + "한 번 남긴 글은 지울 수 없으니, 이름·연락처처럼 나를 알아볼 수 있는 것은 남기지 말아 주세요.</div>";
+
+if (OFFLINE) {
+  $("localNotice").style.display = "flex";
+  $("localNotice").innerHTML = icon("info", "sm")
+    + "<div>연습 모드입니다. 글이 이 컴퓨터에만 저장돼요.</div>";
+}
+
+/* ── 시작 화면 ── */
+$("nick").value = store.get("nick", "");
+
+$("enterBtn").addEventListener("click", () => {
+  const nick = $("nick").value.trim();
+  if (nick.length < 2) return say($("startMsg"), "이름을 2자 이상 적어주세요.", "err");
+
+  me = nick;
+  store.set("nick", nick);
+  say($("startMsg"), "");
+  shuffle();
+  restoreDraft();   // 쓰다 만 글이 있으면 이어서 쓰게
+  show("write");
+});
+$("nick").addEventListener("keydown", (e) => { if (e.key === "Enter") $("enterBtn").click(); });
+
+/* ── 쓰기 화면 ── */
+let customMode = false;   // 글감을 직접 적는 중인지
+
+function shuffle() {
+  let next;
+  do { next = JEJU[Math.floor(Math.random() * JEJU.length)]; }
+  while (JEJU.length > 1 && card && next.kw === card.kw);  // 같은 카드 연속 방지
+  card = next;
+
+  // 배경"색"만 바꿉니다. 흰색을 살짝 섞어 밝은 톤으로 누르고,
+  // 살짝 투명하게 해서 뒤 배경과 부드럽게 어우러지게 합니다.
+  $("jejuCard").style.backgroundColor =
+    "color-mix(in srgb, color-mix(in srgb, " + card.c + " 78%, #fff) 86%, transparent)";
+  $("jArt").innerHTML  = card.art;
+  $("jKw").textContent = card.kw;
+  $("jQ").textContent  = card.q;
+}
+
+/* 제주 글감을 고르는 대신, 사용자가 오늘의 글감을 직접 적을 수 있게 합니다.
+   글감이 이 방명록의 제목 역할을 하므로, 직접 적은 글감은 방명록에서
+   '…을/를 바라보며'를 붙이지 않고 적은 그대로 제목처럼 보여줍니다. */
+function setCustomMode(on) {
+  customMode = on;
+  $("jejuCustom").style.display = on ? "block" : "none";
+  $("jKw").style.display  = on ? "none" : "";
+  $("jQ").style.display   = on ? "none" : "";
+  $("jArt").style.display = on ? "none" : "";
+  $("customBtn").style.display = on ? "none" : "";
+  $("jChip").innerHTML   = on ? (icon("pencil", "sm") + "내 글감") : (icon("mapPin", "sm") + "제주");
+  $("shuffleBtn").innerHTML = on
+    ? (icon("mapPin", "sm") + "제주 글감 보기")
+    : (icon("refresh", "sm") + "다른 제주 보기");
+  if (on) {
+    // 직접 적는 동안엔 차분한 바다빛 한 톤으로 눌러, '내가 정한 글감'임이 드러나게 합니다.
+    $("jejuCard").style.backgroundColor =
+      "color-mix(in srgb, color-mix(in srgb, var(--bada) 60%, #fff) 88%, transparent)";
+    $("customKw").focus();
+  }
+}
+
+// '다른 제주 보기'는 직접 적기 중이었다면 제주 글감으로 돌아가며 새로 뽑습니다.
+$("shuffleBtn").addEventListener("click", () => {
+  if (customMode) setCustomMode(false);
+  shuffle();
+});
+// '직접 적기'로 오늘의 글감을 손수 적습니다.
+$("customBtn").addEventListener("click", () => setCustomMode(true));
+$("customKw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("text").focus(); });
+
+/* ── 오늘의 표정 고르기 ── */
+function clearFaces() {
+  document.querySelectorAll("#faces button").forEach((x) => {
+    x.classList.remove("sel");
+    x.style.removeProperty("--sel-bg");
+    x.style.removeProperty("--sel-ring");
+  });
+  // 라벨 옆에 떠 있던 표정 이름도 함께 지웁니다.
+  $("moodName").textContent = "";
+}
+
+FACES.forEach((f) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = face(f);                 // 라벨 없이 이모지만 — 보고 바로 고르게
+  b.title = f.n;                         // 마우스를 올리면 감정 이름이 뜹니다
+  b.setAttribute("aria-label", f.n);     // 화면 낭독기용 이름
+  b.addEventListener("click", () => {
+    mood = f;
+    clearFaces();
+    b.classList.add("sel");
+    b.style.setProperty("--sel-bg",  f.c + "1f");  // 그 감정 색을 아주 옅게 원형 배경으로
+    b.style.setProperty("--sel-ring", f.c);         // 그 감정 색 링
+
+    // 고른 표정의 이름을 라벨 옆에 그 감정 색으로 살짝 보여줍니다.
+    $("moodName").textContent = f.n;
+    $("moodName").style.color = f.c;
+
+    // 고른 감정의 색이 화면 배경에 아주 옅게 스며듭니다.
+    document.documentElement.style.setProperty("--mood-tint", f.c);
+    // 배경음악이 켜져 있으면, 음악의 결도 이 마음을 따라갑니다.
+    if (window.__bgmMood) window.__bgmMood(f.n);
+  });
+  $("faces").append(b);
+});
+
+/* 쓰다 만 글이 날아가지 않게, 이 브라우저에만 조용히 담아둡니다.
+   저장이 끝나면 지우고, 실수로 새로고침해도 글이 그대로 돌아옵니다. */
+let draftTimer = null;
+$("text").addEventListener("input", () => {
+  $("count").textContent = $("text").value.length + "자";
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => store.set("draft", $("text").value), 400);
+});
+
+// 쓰다 만 글이 있으면 되살립니다. (새로고침했을 때, 나갔다 다시 들어왔을 때)
+function restoreDraft() {
+  const draft = store.get("draft", "");
+  if (!draft || $("text").value) return;
+  $("text").value = draft;
+  $("count").textContent = draft.length + "자";
+}
+restoreDraft();
+
+// 하루 중 언제 열었는지에 따라 빈 칸이 다르게 말을 겁니다.
+(function greetByHour() {
+  const h = new Date().getHours();
+  $("text").placeholder =
+    h >=  5 && h < 11 ? "하루가 막 시작됐어요. 지금 마음은 어떤가요?" :
+    h >= 11 && h < 17 ? "한창인 하루의 가운데, 잠깐 쉬어가요. 한 줄이어도 괜찮아요." :
+    h >= 17 && h < 22 ? "하루가 저물어 가요. 오늘 마음에 남은 것이 있나요?" :
+                        "깊은 밤이네요. 잠들기 전, 마음에 남은 것 하나만 내려놓아요.";
+})();
+
+
+$("saveBtn").addEventListener("click", async () => {
+  const text = $("text").value.trim();
+  const keyword = customMode ? $("customKw").value.trim() : card.kw;
+  if (!mood) return say($("writeMsg"), "오늘의 표정을 골라주세요.", "err");
+  if (customMode && !keyword) return say($("writeMsg"), "오늘의 글감을 적어주세요.", "err");
+  if (!text) return say($("writeMsg"), "한 줄이라도 적어주세요.", "err");
+
+  const entry = {
+    nick: me,
+    date: localDate(),        // 한국의 새벽에 써도 오늘 날짜가 되도록 현지 날짜로
+    keyword,
+    mood: mood.n,
+    text
+  };
+
+  $("saveBtn").disabled = true;
+  say($("writeMsg"), "남기는 중…");
+
+  try {
+    let id;
+    if (OFFLINE) {
+      id = "L" + Date.now();
+      const ok = localFeed.add(Object.assign({ id, likes: 0 }, entry));
+      if (!ok) throw new Error("이 브라우저의 저장 공간이 찼어요.");
+    } else {
+      id = (await api("save", { entry })).id;
+    }
+
+    myIds.unshift(id);
+    store.set("myIds", myIds);
+    store.set("draft", "");   // 무사히 저장됐으니 임시로 담아둔 글은 지웁니다
+
+    $("text").value = "";
+    $("count").textContent = "0자";
+    $("customKw").value = "";
+    if (customMode) setCustomMode(false);   // 직접 적기였다면 다시 제주 글감으로
+    mood = null;
+    clearFaces();
+    document.documentElement.style.removeProperty("--mood-tint");
+    say($("writeMsg"), "");
+
+    // 글을 내려놓은 직후, 숨비소리처럼 한 번 길게 숨을 고릅니다.
+    breathe(() => {
+      const SAVED = [
+        "잘 담아두었어요. 오늘도 수고했어요.",
+        "여기 두고 가요. 마음이 조금 가벼워졌기를.",
+        "잘 받아두었어요. 남은 하루는 조금 느슨하게.",
+        "오늘의 마음, 여기 잘 놓였어요.",
+        "적느라 애썼어요. 이제 바람에 맡겨요."
+      ];
+      say($("writeMsg"), SAVED[Math.floor(Math.random() * SAVED.length)], "ok");
+      // 감상 문구를 잠시 보여준 뒤, 방금 남긴 글이 놓인 '모두의 방명록'으로 넘어갑니다.
+      setTimeout(() => {
+        say($("writeMsg"), "");
+        shuffle();               // 다음에 다시 쓸 때를 위해 글감을 새로 준비해 둡니다
+        goToAllGuestbook();      // 모두의 방명록으로 자연스럽게 이동
+      }, 2600);
+    });
+  } catch (err) {
+    say($("writeMsg"), "남기지 못했어요: " + err.message, "err");
+  } finally {
+    $("saveBtn").disabled = false;
+  }
+});
+
+/* ── 방명록 화면 ── */
+async function openList() {
+  show("list");
+  $("entries").innerHTML = '<div class="empty">불러오는 중…</div>';
+
+  try {
+    feed = OFFLINE ? localFeed.list() : (await api("list", {})).entries;
+    render();
+  } catch (err) {
+    const d = document.createElement("div");
+    d.className = "empty";
+    d.innerHTML = icon("info");
+    d.append("불러오지 못했어요: " + err.message);
+    $("entries").innerHTML = "";
+    $("entries").append(d);
+  }
+}
+
+/** 필터를 '모두의 방명록'(모든 글·모든 마음)으로 되돌리고 목록을 엽니다.
+    글을 남긴 뒤 자동으로 넘어갈 때 씁니다. */
+function goToAllGuestbook() {
+  filter = "all";
+  moodFilter = "";
+  // 위쪽 필터 버튼을 '모두의 방명록'으로 맞춥니다.
+  document.querySelectorAll(".filter button[data-filter]")
+    .forEach((x) => x.classList.toggle("sel", x.dataset.filter === "all"));
+  // 마음 필터도 '모든 마음'으로 되돌립니다.
+  [...$("moodFilter").children]
+    .forEach((x) => x.classList.toggle("sel", !x.dataset.mood));
+  openList();
+}
+
+function render() {
+  let items = filter === "mine"
+    ? feed.filter((e) => myIds.indexOf(e.id) !== -1)
+    : feed;
+  if (moodFilter) items = items.filter((e) => e.mood === moodFilter);
+
+  paintDayNote();
+  $("entries").innerHTML = "";
+
+  if (!items.length) {
+    const d = document.createElement("div");
+    d.className = "empty";
+    d.innerHTML = icon(filter === "mine" ? "pencil" : "book");
+    d.append(
+      moodFilter          ? "이 마음으로 남긴 글이 아직 없어요." :
+      filter === "mine"   ? "아직 남긴 글이 없어요."
+                          : "첫 글의 주인공이 되어보세요."
+    );
+    $("entries").append(d);
+    return;
+  }
+
+  items.forEach((it) => {
+    const mine = myIds.indexOf(it.id) !== -1;
+
+    const el = document.createElement("div");
+    el.className = "entry" + (mine ? " mine" : "");
+    // 글상자 배경을 그 표정의 색으로 칠합니다. (감정을 배경색으로 구분)
+    const bg = moodBg(it.mood);
+    if (bg) el.style.setProperty("--emo-bg", bg);
+
+    // 윗줄 — 글감(제목처럼)은 왼쪽, 날짜는 오른쪽 위
+    const head = document.createElement("div");
+    head.className = "head";
+
+    const topic = document.createElement("div");
+    topic.className = "topic";
+    topic.textContent = topicLabel(it.keyword);
+
+    const date = document.createElement("span");
+    date.className = "date";
+    date.textContent = niceDate(it.date);   // 오늘·어제는 말로, 그 전은 날짜로
+
+    head.append(topic, date);
+
+    // 본문
+    const body = document.createElement("div");
+    body.className = "body";
+    body.textContent = it.text || "";
+
+    // 아랫줄 — 글쓴이는 왼쪽 아래, 공감 하트는 오른쪽
+    const foot = document.createElement("div");
+    foot.className = "foot";
+
+    const who = document.createElement("span");
+    who.className = "who";
+    who.innerHTML = icon("pencil", "sm");    // 이름 앞 펜 기호 = 이 글의 작성자
+    who.append(it.nick || "익명");
+    if (mine) {
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = "내 글";
+      who.append(b);
+    }
+
+    foot.append(who, likeButton(it, mine));
+
+    el.append(head, body, foot);
+    $("entries").append(el);
+  });
+}
+
+function likeButton(it, mine) {
+  const liked = () => likedIds.indexOf(it.id) !== -1;
+  const b = document.createElement("button");
+  b.setAttribute("aria-label", "공감");   // 하트만 보이므로 낭독기용 이름을 달아둡니다
+
+  // 하트만으로 '공감'을 알아볼 수 있어 글자는 두지 않고, 받은 수만 옆에 살짝 적습니다.
+  // 눌렀는지(liked) 여부에 따라 채운 하트/빈 하트와 색을 그때그때 다시 그립니다.
+  const paint = () => {
+    const on = liked();
+    b.className = "like" + (on ? " on" : "");
+    b.innerHTML = icon(on ? "heartS" : "heart", "sm");
+    const n = it.likes || 0;
+    if (n > 0) b.append(" " + n);
+  };
+  paint();
+
+  if (mine) { b.disabled = true; b.title = "내 글에는 공감할 수 없어요."; return b; }
+
+  let busy = false;
+  b.addEventListener("click", async () => {
+    if (busy) return;      // 서버에 보내는 중이면 겹눌림을 막습니다
+    busy = true;
+
+    const wasOn = liked();
+    const delta = wasOn ? -1 : 1;   // 이미 눌렀으면 취소(-1), 아니면 공감(+1)
+
+    // ① 먼저 화면부터 바꿔 바로 반영된 것처럼 보이게 합니다. (기다림 없이 즉시)
+    if (wasOn) likedIds = likedIds.filter((x) => x !== it.id);
+    else       likedIds.push(it.id);
+    store.set("liked", likedIds);
+    it.likes = Math.max(0, (it.likes || 0) + delta);
+    paint();
+    if (!wasOn) b.classList.add("pop");   // 공감할 때만 하트가 콩, 하고 튑니다
+
+    // ② 그 다음 서버에 조용히 보내고, 서버가 알려준 실제 숫자로 맞춥니다.
+    try {
+      const n = OFFLINE ? localFeed.like(it.id, delta)
+                        : (await api("like", { id: it.id, delta })).likes;
+      it.likes = n;
+      paint();
+    } catch (err) {
+      // 실패하면 화면을 원래대로 되돌립니다.
+      if (wasOn) likedIds.push(it.id);
+      else       likedIds = likedIds.filter((x) => x !== it.id);
+      store.set("liked", likedIds);
+      it.likes = Math.max(0, (it.likes || 0) - delta);
+      paint();
+      alert("공감을 보내지 못했어요: " + err.message);
+    } finally {
+      busy = false;
+    }
+  });
+  return b;
+}
+
+document.querySelectorAll(".filter button[data-filter]").forEach((b) => {
+  b.addEventListener("click", () => {
+    filter = b.dataset.filter;
+    document.querySelectorAll(".filter button[data-filter]")
+      .forEach((x) => x.classList.toggle("sel", x === b));
+    render();
+  });
+});
+
+/* ── 마음 필터 — 나와 같은 표정의 글만 골라 봅니다 ── */
+(function buildMoodFilter() {
+  const box = $("moodFilter");
+
+  const paint = () => {
+    [...box.children].forEach((x) =>
+      x.classList.toggle("sel", (x.dataset.mood || "") === moodFilter));
+  };
+
+  const all = document.createElement("button");
+  all.type = "button";
+  all.textContent = "모든 마음";
+  all.addEventListener("click", () => { moodFilter = ""; paint(); render(); });
+  box.append(all);
+
+  FACES.forEach((f) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.mood = f.n;
+    b.style.setProperty("--mf", f.c);
+    b.innerHTML = face(f, "sm");
+    b.append(f.n);
+    // 같은 버튼을 한 번 더 누르면 필터가 풀립니다.
+    b.addEventListener("click", () => {
+      moodFilter = (moodFilter === f.n) ? "" : f.n;
+      paint(); render();
+    });
+    box.append(b);
+  });
+
+  paint();
+})();
+
+/* ── 오늘의 온기 — 오늘 이 방명록에 몇 개의 마음이 놓였는지 ── */
+function paintDayNote() {
+  const today = localDate();
+  const n = feed.filter((e) => e.date === today).length;
+  const el = $("dayNote");
+  if (!n) { el.style.display = "none"; return; }
+  el.style.display = "flex";
+  el.innerHTML = icon("sparkles", "sm");
+  el.append("오늘 이곳에 " + n + "개의 마음이 놓였어요.");
+}
+
+$("toListBtn").addEventListener("click", openList);
+$("reloadBtn").addEventListener("click", openList);
+$("toWriteBtn").addEventListener("click", () => show("write"));
+
+function logout() {
+  me = "";
+  $("text").value = "";
+  $("count").textContent = "0자";
+  mood = null;
+  clearFaces();
+  document.documentElement.style.removeProperty("--mood-tint");
+  say($("startMsg"), ""); say($("writeMsg"), "");
+  show("start");
+}
+$("outBtn").addEventListener("click", logout);
+$("out2Btn").addEventListener("click", logout);
+</script>
+
+<!-- ══════════════════════════════════════════════════════════
+     배경음악 엔진 — "제주 바다, 오늘의 마음"
+     오디오 파일이 아니라 Tone.js로 그 자리에서 만드는 잔잔한 루프입니다.
+     (56 BPM, 4화음 패드 + 은은한 멜로디 + 베이스 + 파도 노이즈)
+     ══════════════════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<script>
+(function () {
+  const wrap = document.getElementById("bgm");
+  const btn  = document.getElementById("bgmBtn");
+  const vol  = document.getElementById("bgmVol");
+  // Tone.js를 못 불러왔으면(오프라인 등) 음악 버튼을 조용히 숨깁니다.
+  if (!wrap || !btn || typeof Tone === "undefined") { if (wrap) wrap.remove(); return; }
+
+  let started = false, playing = false, loopsStarted = false, initing = false;
+  let stopTimer = null;   // 멈출 때 소리를 빠르게 줄이고 나서 트랜스포트를 멈추는 예약(취소용)
+  let limiter, reverb, padSynth, melodySynth, bassSynth, chordLoop, melodyLoop, bassLoop, waveNoise, waveFilter, waveLFO, noiseGain;
+  const master = { vol: (vol.value || 55) / 100 };
+
+  const chords = [
+    ["C4", "E4", "G4", "B4"],
+    ["A3", "C4", "E4", "G4"],
+    ["F3", "A3", "C4", "E4"],
+    ["G3", "B3", "D4", "F4"]
+  ];
+  const melody = ["E5", "G5", "A5", "G5", "E5", "D5", "C5", "D5", "E5", "C5", "A4", "G4"];
+
+  /* ── 음악이 오늘의 표정을 따라갑니다 ──
+     밝은 마음(기쁨·설렘·감사)이면 조금 환하고 가볍게,
+     무거운 마음(지침·불안·슬픔)이면 낮고 느리게 흐릅니다.
+     화남은 가라앉히는 쪽(잔잔한 기본 결)으로 받아줍니다.
+     루프가 chords·melody 배열을 매번 새로 읽기 때문에,
+     배열의 알맹이만 갈아 끼우면 다음 마디부터 자연스럽게 결이 바뀝니다. */
+  let bpmNow = 56;
+  const PALETTES = {
+    bright: { bpm: 60,
+      chords: [["C4","E4","G4","B4"], ["F3","A3","C4","E4"], ["G3","B3","D4","E4"], ["A3","C4","E4","G4"]],
+      melody: ["G5","A5","B5","A5","G5","E5","D5","E5","G5","E5","C5","D5"] },
+    calm:   { bpm: 56,
+      chords: [["C4","E4","G4","B4"], ["A3","C4","E4","G4"], ["F3","A3","C4","E4"], ["G3","B3","D4","F4"]],
+      melody: ["E5","G5","A5","G5","E5","D5","C5","D5","E5","C5","A4","G4"] },
+    low:    { bpm: 50,
+      chords: [["A3","C4","E4","G4"], ["F3","A3","C4","E4"], ["C4","E4","G4","A4"], ["E3","G3","B3","D4"]],
+      melody: ["E5","D5","C5","D5","E5","C5","A4","C5","D5","A4","G4","A4"] }
+  };
+  const MOOD_TONE = {
+    "기쁨": "bright", "설렘": "bright", "감사": "bright",
+    "평온": "calm",   "덤덤": "calm",   "화남": "calm",
+    "지침": "low",    "불안": "low",    "슬픔": "low",    "외로움": "low"
+  };
+
+  window.__bgmMood = function (name) {
+    const p = PALETTES[MOOD_TONE[name]] || PALETTES.calm;
+    chords.splice(0, chords.length, ...p.chords);
+    melody.splice(0, melody.length, ...p.melody);
+    bpmNow = p.bpm;
+    if (started) Tone.Transport.bpm.rampTo(bpmNow, 6);  // 6초에 걸쳐 아주 천천히
+  };
+
+  async function build() {
+    // 리미터를 맨 끝에 둬서 여러 소리가 겹칠 때 생기는 '지직'거림(클리핑)을 막습니다.
+    limiter = new Tone.Limiter(-2).toDestination();
+    // 리버브 꼬리를 8초→4초로, 젖음도 0.55→0.4로 줄였습니다. 긴 꼬리에 여러 소리가
+    // 계속 겹쳐 쌓이면 CPU가 밀려(특히 휴대폰) 오래 들을수록 '지지직'거리기 때문입니다.
+    reverb  = new Tone.Reverb({ decay: 4, wet: 0.4 }).connect(limiter);
+    // 리버브는 울림 소리를 미리 계산해 둬야 합니다. 다 만들어지기 전에 소리를 내면
+    // 첫 순간이 깨져 들리므로, 준비가 끝날 때까지 기다립니다.
+    await reverb.generate();
+
+    padSynth = new Tone.PolySynth(Tone.Synth, {
+      oscillator: { type: "sine" },
+      envelope: { attack: 2.5, decay: 1, sustain: 0.8, release: 4 }
+    }).connect(reverb);
+    padSynth.volume.value = -14;
+
+    // 예전엔 멜로디를 피드백 딜레이(메아리)에 넣었는데, 그 되먹임이 리버브 꼬리와
+    // 함께 에너지를 쌓아 오래 들을수록 지직거림을 키웠습니다. 그래서 딜레이를 빼고
+    // 리버브로 바로 보냅니다. (은은한 멜로디는 그대로 남습니다)
+    melodySynth = new Tone.Synth({
+      oscillator: { type: "triangle" },
+      envelope: { attack: 0.4, decay: 0.6, sustain: 0.3, release: 2 }
+    }).connect(reverb);
+    melodySynth.volume.value = -16;
+
+    bassSynth = new Tone.Synth({
+      oscillator: { type: "sine" },
+      envelope: { attack: 0.5, decay: 0.5, sustain: 0.7, release: 2 }
+    }).connect(reverb);
+    bassSynth.volume.value = -18;
+
+    waveNoise  = new Tone.Noise("pink");
+    waveFilter = new Tone.Filter(500, "lowpass").connect(reverb);
+    waveLFO    = new Tone.LFO({ frequency: 0.08, min: 200, max: 700 }).start();
+    waveLFO.connect(waveFilter.frequency);
+    noiseGain = new Tone.Gain(0).connect(reverb);   // 시작은 무음, 재생할 때 서서히 올립니다
+    waveNoise.connect(noiseGain);
+
+    let idx = 0;
+    chordLoop = new Tone.Loop((time) => {
+      padSynth.triggerAttackRelease(chords[idx % chords.length], "2m", time);
+      idx++;
+    }, "2m");
+
+    let bi = 0;
+    bassLoop = new Tone.Loop((time) => {
+      const root = chords[bi % chords.length][0].replace(/\d/, "2");
+      bassSynth.triggerAttackRelease(root, "1m", time);
+      bi++;
+    }, "2m");
+
+    let mi = 0;
+    melodyLoop = new Tone.Loop((time) => {
+      const n = melody[mi % melody.length];
+      if (Math.random() > 0.25) melodySynth.triggerAttackRelease(n, "2n", time);
+      mi++;
+    }, "2n");
+
+    Tone.Transport.bpm.value = bpmNow;
+    applyVol();
+  }
+
+  function applyVol() { Tone.Destination.volume.value = Tone.gainToDb(master.vol); }
+
+  async function toggle() {
+    // 준비(빌드)가 진행 중일 땐 겹쳐 눌러도 무시합니다.
+    // 초기화가 끝나기 전에 다시 부르면(자동재생 도중 버튼을 누르는 경우 등)
+    // 신디사이저·루프가 두 번 만들어져 소리가 겹치거나 지직거리는 버그가 생깁니다.
+    if (initing) return;
+    if (!started) {
+      initing = true;
+      try { await Tone.start(); await build(); started = true; }
+      finally { initing = false; }
+    }
+    if (!playing) {
+      // 다시 켜기: 멈추는 중이던 페이드 예약을 취소하고 볼륨을 원래대로 되돌립니다.
+      clearTimeout(stopTimer); stopTimer = null;
+      Tone.Destination.volume.cancelScheduledValues(Tone.now());
+      applyVol();
+
+      // 루프와 파도 노이즈는 딱 한 번만 시작합니다. (겹침 방지)
+      if (!loopsStarted) {
+        waveNoise.start();
+        chordLoop.start(0);
+        bassLoop.start(0);
+        melodyLoop.start("1m");
+        loopsStarted = true;
+      }
+      noiseGain.gain.cancelScheduledValues(Tone.now());
+      noiseGain.gain.rampTo(0.04, 0.4);   // 파도 소리 서서히 켜기
+      // 껐다가 곧바로(페이드 도중) 다시 켜면 트랜스포트가 아직 돌고 있습니다.
+      // 그때 start를 또 부르면 순간 튀므로, 멈춰 있을 때만 다시 시작합니다.
+      if (Tone.Transport.state !== "started") Tone.Transport.start("+0.15");
+      playing = true;
+      btn.classList.add("playing");
+      btn.setAttribute("aria-label", "배경음악 끄기");
+    } else {
+      // 멈춤: 패드의 긴 여운(릴리즈 4초)과 리버브 꼬리(8초) 때문에 트랜스포트만
+      // 멈추면 소리가 몇 초간 남습니다. 그래서 ① 마스터 볼륨을 아주 빠르게(0.12초)
+      // 거의 무음까지 내려 곧바로 조용해지게 하고 ② 울리던 음들을 즉시 릴리즈시킨 뒤
+      // ③ 잠깐 뒤 트랜스포트를 멈춥니다. (버튼 표시는 곧바로 '멈춤'으로 바꿔 반응이 즉각적)
+      playing = false;
+      btn.classList.remove("playing");
+      btn.setAttribute("aria-label", "배경음악 켜기");
+
+      const now = Tone.now();
+      noiseGain.gain.cancelScheduledValues(now);
+      noiseGain.gain.rampTo(0, 0.1);                 // 파도 소리 빠르게 끄기
+      Tone.Destination.volume.cancelScheduledValues(now);
+      Tone.Destination.volume.rampTo(-60, 0.12);     // 전체 소리를 거의 무음까지 빠르게
+      try { padSynth.releaseAll(); } catch (e) {}    // 울리던 패드 화음을 곧장 놓아줍니다
+      try { melodySynth.triggerRelease(); } catch (e) {}
+      try { bassSynth.triggerRelease(); } catch (e) {}
+
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => {
+        Tone.Transport.pause();   // 소리가 다 사라진 뒤에 멈춰서 다음에 이어 켤 수 있게
+        stopTimer = null;
+        // 볼륨은 -60 그대로 둡니다(무음 유지). 다시 켤 때 applyVol()로 되돌립니다.
+      }, 200);
+    }
+  }
+
+  btn.addEventListener("click", toggle);
+
+  // 일기장에 처음 들어올 때 자동 재생. (show()가 버튼 클릭 안에서 불러 주므로 재생이 허용됩니다)
+  let autoTried = false;
+  window.__bgmAutoStart = function () {
+    if (autoTried) return;
+    autoTried = true;
+    if (!playing) toggle();
+  };
+
+  // 음량 바는 평소엔 숨겨져 있고, 작은 볼륨 버튼을 눌러야 열립니다.
+  const volBtn = document.getElementById("bgmVolBtn");
+  volBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    wrap.classList.toggle("open");
+  });
+  // 패널 바깥을 누르면 음량 바를 닫습니다.
+  document.addEventListener("click", (e) => {
+    if (wrap.classList.contains("open") && !wrap.contains(e.target)) {
+      wrap.classList.remove("open");
+    }
+  });
+
+  vol.addEventListener("input", () => {
+    master.vol = vol.value / 100;
+    if (started) applyVol();
+  });
+
+  // 일기장을 나가면(시작 화면) 음악도 멈추고 음량 바도 닫습니다. 다시 들어오면 또 자동 재생됩니다.
+  function leave() {
+    if (playing) toggle();
+    wrap.classList.remove("open");
+    autoTried = false;
+  }
+  document.getElementById("outBtn").addEventListener("click", leave);
+  document.getElementById("out2Btn").addEventListener("click", leave);
+})();
+</script>
+</body>
+</html>
